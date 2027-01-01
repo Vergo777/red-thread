@@ -1,0 +1,26 @@
+# Agent instructions — The Red Thread
+
+## Mission
+Build an independent, visually exceptional editorial website about Manchester United and Scuderia Ferrari. Preserve the dual identity: historical storytelling backed by verifiable evidence and an exploratory data engine. The defining outcome is an emotionally resonant, beautifully designed experience that uncovers meaningful cross-sport connections.
+
+## Read before implementation
+- README.md, docs/PRODUCT.md, docs/DESIGN.md, docs/DATA.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/SEED_STORIES.md, docs/CODEX.md, START_HERE.md.
+- Check existing code, git status, issue/PR context, current phase and decisions before changing anything.
+- Written plans are proposals where marked. Record changes in docs/decisions/ and update docs/STATUS.md. Do not silently substitute a generic UI or change the project's focus.
+- Source facts, reuse rights, and factual uncertainty must be visible. Editorial and computed connections are separate types; coincidence is not causation. Never invent statistics, headlines, photos, quotes, dates or citations. Never present mock data as factual.
+
+## Working rules
+- Keep the site unofficial; don't imitate a proprietary newspaper or sports site exactly, use protected logos without permission, or use unlicensed archival images. No synthetic image passed off as archive evidence. Prefer licensed authentic photos; credit each asset and source.
+- Prioritize an excellent narrow vertical slice over a large generic MVP. Ship in reviewable increments. Maintain typed contracts, deterministic fixtures, simple dependencies and reproducible builds. No unnecessary AI runtime, database service, graph DB, login, telemetry or paid service.
+- Preserve mobile usability and accessibility. Native scrolling, keyboard access, reduced motion, meaningful headings, alternatives to interactive graphics and source details. No scroll hijacking, unlabelled chart encodings, hover-only actions or endless cards.
+- Use the available browser/Playwright to actually run and inspect changes at 390px mobile and 1440px desktop; add tablet and reduced-motion checks. Capture screenshots and compare against selected concept frames, then correct defects. Don't claim a visual pass from code review alone.
+- Use the latest official library documentation or approved docs MCP for APIs and breaking changes. Don't install untrusted skills or grant tools access without approval. Use pinned deps/lockfile, least privilege and environment variables for secrets. Do not request or commit secrets to the repo.
+- Use tests for parsing, entity resolution, calculations, data quality, accessibility, representative browser interactions, responsive layout and links. Before declaring done, run the documented checks and disclose unavailable checks/reasons. Set up commands in Phase 1 and keep them stable.
+- Don't publish the website, pay for services, change repository visibility, enable integrations with broader permissions or add paid APIs without the owner's approval. Keep the public repo clean of credentials/private material.
+- Prefer small commits/branches and clear PRs. At each milestone leave docs/STATUS.md with what shipped, decisions, known defects, actual check results, next task and evidence links. Never fake progress.
+
+## Definition of done for any task
+Requirements met, data/asset provenance respected, tests pass or exceptions documented, relevant visual state observed in browser, accessibility and responsiveness checked, no surprise dependency/infra decisions, handoff and status updated.
+
+## First session
+See START_HERE.md. Begin with the planning/validation gate, not a bulk scaffold or full build.
