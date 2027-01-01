@@ -1,0 +1,7 @@
+# Cost-conscious project-level defaults. No credentials, permissions or MCP overrides.
+# Set root model to GPT-6.2 Sol (Medium), Standard speed, in your client.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"

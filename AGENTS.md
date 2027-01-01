@@ -4,7 +4,7 @@
 Build an independent, visually exceptional editorial website about Manchester United and Scuderia Ferrari. Preserve the dual identity: historical storytelling backed by verifiable evidence and an exploratory data engine. The defining outcome is an emotionally resonant, beautifully designed experience that uncovers meaningful cross-sport connections.
 
 ## Read before implementation
-- README.md, docs/PRODUCT.md, docs/DESIGN.md, docs/DATA.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/SEED_STORIES.md, docs/CODEX.md, START_HERE.md.
+- README.md, docs/PRODUCT.md, docs/DESIGN.md, docs/DATA.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, docs/SEED_STORIES.md, docs/CODEX.md, docs/ORCHESTRATION.md, START_HERE.md.
 - Check existing code, git status, issue/PR context, current phase and decisions before changing anything.
 - Written plans are proposals where marked. Record changes in docs/decisions/ and update docs/STATUS.md. Do not silently substitute a generic UI or change the project's focus.
 - Source facts, reuse rights, and factual uncertainty must be visible. Editorial and computed connections are separate types; coincidence is not causation. Never invent statistics, headlines, photos, quotes, dates or citations. Never present mock data as factual.
@@ -21,6 +21,9 @@ Build an independent, visually exceptional editorial website about Manchester Un
 
 ## Definition of done for any task
 Requirements met, data/asset provenance respected, tests pass or exceptions documented, relevant visual state observed in browser, accessibility and responsiveness checked, no surprise dependency/infra decisions, handoff and status updated.
+
+## Cost-aware delegation
+Follow docs/ORCHESTRATION.md and the project .codex/ role profiles. Use Sol Medium coordinator, delegate only bounded tasks with clear benefit, maximum two concurrent workers, no nested agents. User explicitly authorizes role selection in the start prompt; verify actual runtime support. Astra Low is a short optional milestone critique, maximum one per milestone; premium Medium/High, more premium runs, Fast speed and purchases require user approval. Do not give an unlimited team the whole repo. All agents share the allowance; integrate and verify evidence, record actual model/effort where observable, stop at review gates.
 
 ## First session
 See START_HERE.md. Begin with the planning/validation gate, not a bulk scaffold or full build.

@@ -11,7 +11,7 @@ The experience should feel like an exceptionally well-produced interactive magaz
 1. Read [AGENTS.md](AGENTS.md) — binding project instructions.
 2. Read [the product brief](docs/PRODUCT.md) and [art direction](docs/DESIGN.md).
 3. Read [data, evidence & rights](docs/DATA.md), [architecture](docs/ARCHITECTURE.md), and [roadmap & acceptance gates](docs/ROADMAP.md).
-4. Read [Codex workflow and tooling](docs/CODEX.md). Run the first-session prompt in [START_HERE.md](START_HERE.md).
+4. Read [Codex workflow and tooling](docs/CODEX.md) and [cost-conscious multi-agent orchestration](docs/ORCHESTRATION.md). Run the first-session prompt in [START_HERE.md](START_HERE.md).
 5. Consult [seed stories](docs/SEED_STORIES.md) for verified starting points and research tasks.
 
 ## What makes it different

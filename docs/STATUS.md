@@ -6,6 +6,7 @@
 - Project scope and brand direction defined.
 - README, project agent instructions, product and design brief, evidence/data and architectural plan, seed story citations, roadmap, Codex model/skills/tool workflow, first-session prompts.
 - GitHub repository initialized with these planning files. No implementation/workflows/data/asset downloads yet.
+- Cost-conscious project-scoped Codex role TOML files and coordinator prompt added. No workers launched or runtime model profile execution verified; verify client compatibility on first run.
 
 ## Proposed decisions pending Phase 0
 - Astro static-first + TypeScript with custom CSS and small interactive islands; Python pipeline, optional DuckDB; F1DB and OpenFootball core snapshots.
@@ -18,4 +19,4 @@
 - Public GitHub repo: keep all private material and keys out. Site deployment not authorized.
 
 ## Next task
-Open a new Codex session with START_HERE.md's Phase 0 prompt, after enabling the suitable browser/design skills and selecting model. Validate data and rights, produce concept frames and reviewable ADR/backlog. Do not skip the visual gate.
+Open a new Codex session with START_HERE.md's Phase 0 prompt, with Sol Medium at Standard speed, after enabling the suitable browser/design skills and checking available roles. See ORCHESTRATION.md. Validate data and rights, produce concept frames and reviewable ADR/backlog. Do not skip the visual gate.
