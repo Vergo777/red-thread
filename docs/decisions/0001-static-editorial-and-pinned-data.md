@@ -1,6 +1,6 @@
 # ADR 0001 — Static editorial site and pinned data
 
-Proposed at the Phase 0 approval gate on 1 January 2027.
+Proposed on 1 January 2027 and adopted for the owner-approved Phase 1 slice. The full pilot ingestion decision remains subject to its Phase 2 verification.
 
 ## Decision
 

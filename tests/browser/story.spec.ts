@@ -99,7 +99,8 @@ test("the editorial page and expanded title table pass axe", async ({ page }) =>
   await page.locator("summary").press("Enter");
   await page.addScriptTag({ path: resolve("node_modules/axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => {
-    const axe = (window as Window & { axe: typeof import("axe-core") }).axe;
+    const axe = (window as Window & { axe?: typeof import("axe-core") }).axe;
+    if (!axe) throw new Error("axe-core did not load in the preview page");
     const result = await axe.run();
     return result.violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map((node) => node.target) }));
   });

@@ -27,3 +27,9 @@ Follow docs/ORCHESTRATION.md and the project .codex/ role profiles. Use Sol Medi
 
 ## First session
 See START_HERE.md. Begin with the planning/validation gate, not a bulk scaffold or full build.
+
+## Portable development and documentation
+- Read [docs/HANDOVER.md](docs/HANDOVER.md) and [docs/STATUS.md](docs/STATUS.md) before resuming a cloud or VPS task. Use the exact Node from `.nvmrc` and the lockfile. The repository skills in `.agents/skills/` cover development, visual review and library documentation.
+- For a library, SDK, CLI, framework or cloud service question, use Context7 when callable. Resolve the library ID unless the user supplied it, then query the selected version and one concept at a time. If unavailable, verify the behavior in official version-matched docs. Skip this lookup for library-independent code work. See [the library documentation skill](.agents/skills/red-thread-library-docs/SKILL.md).
+- The [Codex Cloud migration guide](docs/CODEX_CLOUD_MIGRATION.md) is the setup reference. Start with the regular GitHub checkout and bootstrap. Keep production hosts, VPNs, deployment credentials, personal tool configuration and account authentication outside the development workspace. Treat installed local tools and Cloud tool access as separate.
+- Before committing migration changes, inspect the complete staged file list and diff, then run `python3 scripts/check-staged-secrets.py`. Never commit authentication files or credentials, regardless of scanner results.

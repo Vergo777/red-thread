@@ -18,3 +18,14 @@ data/cache/
 
 # Local browser MCP outputs
 .playwright-mcp/
+
+# Local credentials, tool state and build crash diagnostics
+.npmrc
+.netrc
+.aws/
+.ssh/
+.codex/auth.json
+.codex/history.jsonl
+.codex/sessions/
+core
+core.[0-9]*

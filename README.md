@@ -24,6 +24,6 @@ The experience should feel like an exceptionally well-produced interactive magaz
 
 ## Status
 
-Phase 0 is ready for owner review. The pilot data audit, imagery register, responsive concept frames and proposed architecture are in the [Phase 0 review](docs/phase-0/REVIEW.md). See [project status](docs/STATUS.md) for checks, limits and the approval gate.
+Phase 0 is complete and Impression is approved. Phase 1 is in progress. The [project handover](docs/HANDOVER.md) covers the local development workflow and open checks. The [Codex Cloud migration guide](docs/CODEX_CLOUD_MIGRATION.md) covers reusable environment setup. See [project status](docs/STATUS.md) for the current gate.
 
 This is an unofficial independent fan project, not affiliated with or endorsed by Manchester United, Scuderia Ferrari, Formula 1, or any media organisation.

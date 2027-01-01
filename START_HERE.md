@@ -1,5 +1,7 @@
 # Start The Red Thread in one Codex session
 
+For work after inception, use the [current project status](docs/STATUS.md) and [handover](docs/HANDOVER.md). Use the [migration guide](docs/CODEX_CLOUD_MIGRATION.md) when setting up Codex Cloud. The prompt below records the original Phase 0 entry point.
+
 Open this repo in Codex (create/select a cloud environment or local checkout, branch from main). Pick GPT-6.2 Sol Medium, Standard speed as **coordinator**. Enable trusted browser/design capabilities if available. The project includes cost-conscious subagent roles under .codex/agents and defaults under .codex/config.toml. See docs/ORCHESTRATION.md for automatic model/effort routing and hosted fallback. No need to keep changing the root model manually.
 
 ## Copy/paste first prompt
