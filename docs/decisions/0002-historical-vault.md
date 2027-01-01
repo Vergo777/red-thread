@@ -1,6 +1,6 @@
 # 0002 — A historical vault for supporters of both teams
 
-**Owner endorsed the premise. Visual direction and implementation await separate approval.**
+**Concept brief. The owner subsequently selected the Tapestry and Archive hybrid in [decision 0003](0003-tapestry-archive-hybrid.md).**
 
 ## Why the project changed
 
@@ -20,7 +20,7 @@ Treat same-day results, shared championship years, documented human connections 
 2. **The Red Archive.** Explore a photography-led museum through supporters, people, places and objects. Show how an archive item leads to the other sport and back into chronology.
 3. **The Time Machine.** Choose a year and watch both worlds change. Demonstrate two contrasting years with period-specific art direction, standings context and a route to a related discovery.
 
-These are proposed structures. A Tapestry and Archive hybrid is a candidate. The owner has yet to select one. Give each a distinct reading rhythm and way to explore.
+The review explored these three structures and a Tapestry and Archive hybrid. The [selection package](../phase-1/vault/REVIEW.md) records the distinct reading rhythms and routes through the history.
 
 ## What to present
 

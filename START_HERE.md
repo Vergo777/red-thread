@@ -1,8 +1,6 @@
 # Resume The Red Thread
 
-Select GPT-6.2 Sol, Medium effort, Standard speed. Open the latest `migration/codex-cloud` checkout in a fresh session.
-
-> Resume The Red Thread on Vergo777/red-thread, branch migration/codex-cloud. Read AGENTS.md, docs/STATUS.md, docs/HANDOVER.md and docs/ORCHESTRATION.md. Follow the historical vault brief in docs/decisions/0002-historical-vault.md. Produce three distinct high-fidelity desktop and mobile concept studies with sourced stories and archival imagery. I authorize the bounded model and effort choices in that brief. Keep Phase 0 closed and preserve the technical baseline. Stop for my selection before implementation, Phase 2 or deployment.
+Select GPT-6.2 Sol, Medium effort, Standard speed. Resume from the Phase 1 hybrid branch and open [status](docs/STATUS.md), [handover](docs/HANDOVER.md) and the [hybrid decision](docs/decisions/0003-tapestry-archive-hybrid.md). The owner has selected the visual direction. The current gate is review of the Phase 1 implementation.
 
 ## Historical Phase 0 instructions
 

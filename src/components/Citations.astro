@@ -1,0 +1,17 @@
+---
+import type { Citation } from "../content/vault.ts";
+
+interface Props {
+  items: Citation[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="citations" aria-label="Sources">
+  {items.map(({ label, url }) => (
+    <li>
+      <a href={url}>{label}</a>
+    </li>
+  ))}
+</ul>

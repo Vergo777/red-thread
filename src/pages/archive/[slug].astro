@@ -1,0 +1,126 @@
+---
+import Citations from "../../components/Citations.astro";
+import Illustration from "../../components/Illustration.astro";
+import PhotoCredit from "../../components/PhotoCredit.astro";
+import SameDay from "../../components/SameDay.astro";
+import {
+  archivePhotos,
+  archiveUrl,
+  exhibits,
+  homeUrl,
+  type ExhibitSlug,
+} from "../../content/vault.ts";
+import Publication from "../../layouts/Publication.astro";
+
+export function getStaticPaths() {
+  return (Object.keys(exhibits) as ExhibitSlug[]).map((slug) => ({
+    params: { slug },
+    props: { slug },
+  }));
+}
+
+interface Props {
+  slug: ExhibitSlug;
+}
+
+const { slug } = Astro.props;
+const exhibit = exhibits[slug];
+const isRaceDay = slug === "before-barcelona";
+const isBrawn = slug === "ross-brawn";
+const archiveFigures = {
+  "stretford-end": {
+    file: "supporters-terrace",
+    description: "A football terrace",
+    photo: archivePhotos.terrace,
+  },
+  monza: {
+    file: "supporters-monza",
+    description: "Flags at Monza",
+    photo: archivePhotos.monza,
+  },
+  "munich-clock": {
+    file: "memorial-clock",
+    description: "Memorial clock motif",
+    photo: archivePhotos.clock,
+  },
+} as const;
+const figure = !isRaceDay && !isBrawn ? archiveFigures[slug] : undefined;
+---
+
+<Publication
+  title={`${exhibit.title} — The Red Thread`}
+  description={exhibit.summary}
+  archive
+>
+  <article class:list={["archive-exhibit", { "race-exhibit": isRaceDay }]}>
+    <div class="spread">
+      <nav class="archive-breadcrumb" aria-label="Exhibit navigation">
+        <a href={`${homeUrl}#archive`}>The Red Archive</a>
+        <a href={`${homeUrl}#${exhibit.anchor}`}>← Return to the Tapestry</a>
+      </nav>
+      {isRaceDay ? (
+        <header class="exhibit-head">
+          <p class="eyebrow">Same calendar day</p>
+          <h1>{exhibit.title}</h1>
+          <p>{exhibit.summary}</p>
+        </header>
+      ) : (
+        <div class="museum-exhibit">
+          <header class="exhibit-head">
+            <p class="eyebrow">{exhibit.type}</p>
+            <h1>{exhibit.title}</h1>
+          </header>
+          {figure && (
+            <Illustration
+              class="museum-art"
+              file={figure.file}
+              description={figure.description}
+              eager
+            >
+              <PhotoCredit slot="credit" photo={figure.photo} />
+            </Illustration>
+          )}
+          {isBrawn && (
+            <figure class="museum-art brawn-figure">
+              <div class="brawn-diagram" aria-hidden="true">
+                <span>
+                  Manchester United
+                  <br />
+                  <small>Chasing Arsenal</small>
+                </span>
+                <span>
+                  Scuderia Ferrari
+                  <br />
+                  <small>Chasing form</small>
+                </span>
+                <strong>Ross Brawn</strong>
+              </div>
+              <figcaption>
+                Original diagram of Brawn’s account · Autosport, June 2003
+              </figcaption>
+            </figure>
+          )}
+          <div class="exhibit-reading">
+            {"paragraphs" in exhibit &&
+              exhibit.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {"citations" in exhibit && <Citations items={exhibit.citations} />}
+            {isBrawn && (
+              <a class="text-link" href={`${homeUrl}#evidence-2003`}>
+                Compare the 2003 titles <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+    {isRaceDay && <SameDay />}
+    <nav class="spread exhibit-footer" aria-label="Continue exploring">
+      <a class="text-link" href={archiveUrl(exhibit.related)}>
+        {exhibit.relatedLabel} <span aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href={`${homeUrl}#${exhibit.anchor}`}>
+        ← Return to the Tapestry
+      </a>
+    </nav>
+  </article>
+</Publication>

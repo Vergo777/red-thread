@@ -13,7 +13,7 @@ test("the story, year evidence and sources work by keyboard", async ({
   await page.goto("./");
   await expect(page).toHaveTitle("The Red Thread — Manchester · Maranello");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "The colour of expectation",
+    /The Living\s*Tapestry/,
   );
   await page.keyboard.press("Tab");
   await expect(
@@ -23,17 +23,15 @@ test("the story, year evidence and sources work by keyboard", async ({
   await expect(page.locator("main")).toBeFocused();
 
   await page
-    .getByRole("link", { name: "Read the story", exact: true })
+    .getByRole("link", { name: "Begin in 1878", exact: true })
     .press("Enter");
   await expect(page).toHaveURL(/#prologue$/);
   await expect(page.locator("#prologue")).toBeFocused();
-  await page.keyboard.press("Tab");
+  await page.locator("#open-1999").press("Enter");
+  await expect(page).toHaveURL(/\/archive\/before-barcelona\/$/);
   await expect(
-    page.getByRole("link", { name: "Turn to 16 May 1999" }),
-  ).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#shared-date$/);
-  await expect(page.locator("#shared-date")).toBeFocused();
+    page.getByRole("heading", { name: "Before Barcelona", level: 1 }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "United 2–1 Tottenham" }),
   ).toBeVisible();
@@ -41,7 +39,7 @@ test("the story, year evidence and sources work by keyboard", async ({
     page.getByRole("heading", { name: "Ferrari 1–2 in Monaco" }),
   ).toBeVisible();
   await page
-    .getByRole("link", { name: "See 1999 in the Tapestry" })
+    .getByRole("link", { name: "Compare the 1999 titles" })
     .press("Enter");
   await expect(page.locator("#evidence-1999")).toBeFocused();
   await page.getByRole("link", { name: /^2002:/ }).press("Enter");
@@ -121,6 +119,16 @@ test("touch, reduced motion and deep links work with JavaScript disabled", async
     await expect(page.getByRole("table")).toBeVisible();
     await page.goBack();
     await expect(page.locator("#evidence-2005")).toBeVisible();
+    await page.goto("./#shared-date");
+    await page.locator("#open-1999").tap();
+    await expect(
+      page.getByRole("heading", { name: "Before Barcelona" }),
+    ).toBeVisible();
+    await page
+      .locator(".archive-breadcrumb")
+      .getByRole("link", { name: "Return to the Tapestry" })
+      .tap();
+    await expect(page).toHaveURL(/#open-1999$/);
   } finally {
     await context.close();
   }
@@ -129,7 +137,7 @@ test("touch, reduced motion and deep links work with JavaScript disabled", async
 test("responsive layouts load their media and local links without overflow", async ({
   page,
 }) => {
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 720, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
     for (const image of await page.locator("main img").all()) {
@@ -151,6 +159,14 @@ test("responsive layouts load their media and local links without overflow", asy
           .filter((href) => !document.getElementById(href?.slice(1) ?? "")),
       );
     expect(missingAnchors).toEqual([]);
+
+    await page.goto("./archive/munich-clock/");
+    await expect(
+      page.getByRole("heading", { name: "A clock for remembrance" }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
   }
 });
 
@@ -173,4 +189,40 @@ test("the editorial page and expanded title table pass axe", async ({
     }));
   });
   expect(violations).toEqual([]);
+});
+
+test("archive exhibits can cross sports and return to the chronology", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.locator("#open-stretford").press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "The Stretford End", level: 1 }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Follow the crowd to Monza" })
+    .press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Below the podium", level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /View photograph/ }),
+  ).toHaveAttribute("href", /commons\.wikimedia\.org/);
+  await page.goBack();
+  await expect(
+    page.getByRole("heading", { name: "The Stretford End", level: 1 }),
+  ).toBeVisible();
+  await page
+    .locator(".archive-breadcrumb")
+    .getByRole("link", { name: "Return to the Tapestry" })
+    .press("Enter");
+  await expect(page.locator("#open-stretford")).toBeFocused();
+  await page.locator("#open-brawn").press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "The United fan on Ferrari’s pit wall" }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Compare the 2003 titles" })
+    .press("Enter");
+  await expect(page.locator("#evidence-2003")).toBeFocused();
 });

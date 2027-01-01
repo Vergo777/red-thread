@@ -1,0 +1,15 @@
+---
+import type { ArchivePhoto } from "../content/vault.ts";
+
+interface Props {
+  photo: ArchivePhoto;
+}
+
+const { photo } = Astro.props;
+---
+
+<span class="photo-credit">
+  <a href={photo.url}>View photograph · {photo.title}</a>
+  <span> · {photo.author} · </span>
+  <a href={photo.licenseUrl}>{photo.license}</a>
+</span>

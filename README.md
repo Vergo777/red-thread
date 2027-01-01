@@ -24,6 +24,6 @@ The experience should feel like an exceptionally well-produced interactive magaz
 
 ## Status
 
-Phase 0 is complete. The owner rejected the Phase 1 creative treatment. The next review covers three [historical vault concepts](docs/decisions/0002-historical-vault.md). The [project handover](docs/HANDOVER.md) covers the local development workflow and open checks. The [Codex Cloud migration guide](docs/CODEX_CLOUD_MIGRATION.md) covers reusable environment setup. See [project status](docs/STATUS.md) for the current gate.
+Phase 0 is complete. The owner selected the [Living Tapestry and Red Archive hybrid](docs/decisions/0003-tapestry-archive-hybrid.md) for Phase 1. See the [implementation review](docs/phase-1/hybrid/REVIEW.md), [status](docs/STATUS.md) and [handover](docs/HANDOVER.md). The [Codex Cloud migration guide](docs/CODEX_CLOUD_MIGRATION.md) covers reusable environment setup.
 
 This is an unofficial independent fan project, not affiliated with or endorsed by Manchester United, Scuderia Ferrari, Formula 1, or any media organisation.

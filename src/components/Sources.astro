@@ -3,16 +3,13 @@ import { cutoff, sources } from "../data/index.ts";
 ---
 
 <section
-  class="sources paper"
+  class="sources"
   id="sources"
   tabindex="-1"
   aria-labelledby="sources-title"
 >
   <div class="spread">
-    <div class="section-rule">
-      <span>Evidence</span>
-      <span>1999–2008</span>
-    </div>
+    <p class="eyebrow">Evidence and credits</p>
     <h2 id="sources-title">Sources and method</h2>
     <p>
       The match and race date is the calendar date at each venue. The title
@@ -21,10 +18,11 @@ import { cutoff, sources } from "../data/index.ts";
     </p>
     <h3>Coverage</h3>
     <p>
-      This edition includes the match and race on 16 May 1999 and the completed
-      title records for comparison years 1999–2008. Years without a mark are
-      verified seasons that the featured team did not win. Reviewed{" "}
-      <time datetime={cutoff}>1 January 2027</time>.
+      The reviewed data contains one match and race pair on 16 May 1999 and the
+      completed title records for comparison years 1999–2008. Years without a
+      mark are verified seasons that the featured team did not win. Other
+      chapters are sourced editorial excerpts and have their own citations.
+      Fixture reviewed <time datetime={cutoff}>1 January 2027</time>.
     </p>
     <h3>Records</h3>
     <ul>
@@ -44,9 +42,13 @@ import { cutoff, sources } from "../data/index.ts";
       ))}
     </ul>
     <h3>Image credits</h3>
-    <p>Original pitch and racing illustrations by The Red Thread.</p>
+    <p>
+      Original illustrations by The Red Thread. Archive captions identify and
+      link documentary photographs at their source with the photographer and
+      licence.
+    </p>
     <p class="independence-note">
-      The Red Thread is an independent editorial project. It has no affiliation
+      The Red Thread is an independent editorial project with no affiliation
       with Manchester United, Scuderia Ferrari or Formula 1.
     </p>
   </div>
