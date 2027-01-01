@@ -1,0 +1,25 @@
+---
+import { mediaBase } from "../content/media.ts";
+
+interface Props {
+  file: "field-plate" | "race-plate" | "thread-plate";
+  description: string;
+  class?: string;
+}
+
+const { file, description, class: figureClass } = Astro.props;
+const isCover = file === "thread-plate";
+---
+
+<figure class={figureClass}>
+  <img
+    src={`${mediaBase}/${file}.svg`}
+    alt=""
+    width={isCover ? 760 : 620}
+    height={isCover ? 640 : 350}
+    loading={isCover ? "eager" : "lazy"}
+    fetchpriority={isCover ? "high" : undefined}
+    decoding="async"
+  />
+  <figcaption>Original illustration <span aria-hidden="true">/</span> {description}</figcaption>
+</figure>

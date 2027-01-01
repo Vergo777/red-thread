@@ -15,3 +15,6 @@ __pycache__/
 data/raw/
 data/cache/
 .DS_Store
+
+# Local browser MCP outputs
+.playwright-mcp/

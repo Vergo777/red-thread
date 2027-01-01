@@ -1,0 +1,90 @@
+---
+import { sharedDate, titleRows } from "../data/index.ts";
+
+const range = `${titleRows[0].year}–${titleRows.at(-1)?.year}`;
+const sharedCount = titleRows.filter((row) => row.shared).length;
+const unitedCount = titleRows.filter((row) => row.unitedWon).length;
+const comparison =
+  sharedCount === unitedCount && sharedCount === 6 && titleRows.length === 10
+    ? "Across ten comparison years, all six Manchester United league titles fell in Ferrari constructors’ title years."
+    : `Manchester United and Ferrari shared ${sharedCount} title years across ${titleRows.length} comparison years.`;
+const selectedYears = titleRows.map(
+  ({ year }) => `.tapestry-grid:has(#evidence-${year}:target) .year[data-year="${year}"]`,
+);
+const selectionStyles = `
+  ${selectedYears.join(", ")} { background-color: #402c2c; }
+  ${selectedYears.map((selector) => `${selector} .year-link`).join(", ")} { color: var(--gold); }
+`;
+---
+
+<section class="tapestry" id="tapestry" aria-labelledby="tapestry-title">
+  <style is:inline set:html={selectionStyles}></style>
+  <div class="spread">
+    <div class="section-rule"><span>Championship overlap</span><span>{range}</span></div>
+    <header class="tapestry-heading">
+      <h2 id="tapestry-title">The Tapestry</h2>
+      <p>{comparison}</p>
+    </header>
+    <div class="tapestry-grid">
+      <figure class="title-chart">
+        <figcaption><strong>Shared title years</strong><span>Football season ending year <span aria-hidden="true">·</span> F1 calendar year</span></figcaption>
+        <p class="chart-legend">
+          <span><b class="football-symbol" aria-hidden="true"></b> United league title</span>
+          <span><b class="racing-symbol" aria-hidden="true"></b> Ferrari constructors’ title</span>
+          <span><b class="bridge-symbol" aria-hidden="true"></b> Shared title year</span>
+        </p>
+        <div class="chart-plot">
+          <div class="track-axis" aria-hidden="true"><span></span><span>United</span><span>Ferrari</span></div>
+          {
+            titleRows.map(({ year, unitedWon, ferrariWon, shared }) => (
+              <div class:list={["year", { both: shared, football: unitedWon, racing: ferrariWon }]} data-year={year}>
+                <span aria-hidden="true" />
+                <i aria-hidden="true" />
+                <i aria-hidden="true" />
+                <a
+                  class="year-link"
+                  href={`#evidence-${year}`}
+                  aria-label={`${year}: ${unitedWon ? "United league title" : "no United league title"}, ${ferrariWon ? "Ferrari constructors’ title" : "no Ferrari constructors’ title"}`}
+                >{year}</a>
+              </div>
+            ))
+          }
+        </div>
+        <details class="chart-table">
+          <summary>Read the title data as a table</summary>
+          <div class="table-wrap">
+            <table>
+              <caption>{range} championship comparison by year</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col">United league title</th><th scope="col">Ferrari constructors’ title</th></tr></thead>
+              <tbody>
+                {titleRows.map(({ year, unitedWon, ferrariWon }) => (
+                  <tr><th scope="row">{year}</th><td>{unitedWon ? "Yes" : "No"}</td><td>{ferrariWon ? "Yes" : "No"}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </figure>
+      <div class="year-evidence">
+        {
+          titleRows.map((row) => (
+            <article class="tapestry-aside" id={`evidence-${row.year}`} tabindex="-1" aria-labelledby={`evidence-heading-${row.year}`}>
+              <p class="venue">{row.shared ? "Shared title year" : row.ferrariWon ? "Ferrari title year" : row.unitedWon ? "United title year" : "Neither won the title"}</p>
+              <h3 id={`evidence-heading-${row.year}`}>{row.year}</h3>
+              <p>
+                <a class="year-source" href={row.footballEvidence[0].url}>{row.unitedWon ? "United" : row.footballWinner.label}</a>{" "}
+                won the {row.footballSeason.replace("/", "–")} Premier League.{" "}
+                <a class="year-source" href={row.constructorsEvidence[0].url}>{row.constructorsWinner.label}</a>{" "}
+                won the {row.year} Formula 1 constructors’ championship.
+              </p>
+              {row.year === sharedDate.race.season && (
+                <a class="text-link" href="#shared-date">Read the 16 May story <span aria-hidden="true">↑</span></a>
+              )}
+              <a class="text-link" href="#sources">Sources and method <span aria-hidden="true">↓</span></a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
