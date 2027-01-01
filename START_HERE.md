@@ -1,10 +1,18 @@
-# Start The Red Thread in one Codex session
+# Resume The Red Thread
+
+Select GPT-6.2 Sol, Medium effort, Standard speed. Open the latest `migration/codex-cloud` checkout in a fresh session.
+
+> Resume The Red Thread on Vergo777/red-thread, branch migration/codex-cloud. Read AGENTS.md, docs/STATUS.md, docs/HANDOVER.md and docs/ORCHESTRATION.md. Follow the historical vault brief in docs/decisions/0002-historical-vault.md. Produce three distinct high-fidelity desktop and mobile concept studies with sourced stories and archival imagery. I authorize the bounded model and effort choices in that brief. Keep Phase 0 closed and preserve the technical baseline. Stop for my selection before implementation, Phase 2 or deployment.
+
+## Historical Phase 0 instructions
+
+The remaining prompts document the original kickoff. The current gate above supersedes them.
 
 For work after inception, use the [current project status](docs/STATUS.md) and [handover](docs/HANDOVER.md). Use the [migration guide](docs/CODEX_CLOUD_MIGRATION.md) when setting up Codex Cloud. The prompt below records the original Phase 0 entry point.
 
 Open this repo in Codex (create/select a cloud environment or local checkout, branch from main). Pick GPT-6.2 Sol Medium, Standard speed as **coordinator**. Enable trusted browser/design capabilities if available. The project includes cost-conscious subagent roles under .codex/agents and defaults under .codex/config.toml. See docs/ORCHESTRATION.md for automatic model/effort routing and hosted fallback. No need to keep changing the root model manually.
 
-## Copy/paste first prompt
+### Original first prompt
 
 > You are the cost-conscious coordinating Codex agent for The Red Thread. Read AGENTS.md, README.md, START_HERE.md, and all docs/ including ORCHESTRATION.md. Complete the project phase by phase, keeping this session as the coordinator. Use the project-scoped subagents and their configured model/reasoning effort levels when useful, and I explicitly authorize you to select the named models and efforts from ORCHESTRATION.md for delegated tasks where supported. Start by confirming which named roles/model overrides actually work in this client. If config isn't supported, use direct model/effort selection where exposed or keep work in the root Sol session. Never silently choose an expensive fallback.
 >

@@ -11,7 +11,7 @@ The experience should feel like an exceptionally well-produced interactive magaz
 1. Read [AGENTS.md](AGENTS.md) — binding project instructions.
 2. Read [the product brief](docs/PRODUCT.md) and [art direction](docs/DESIGN.md).
 3. Read [data, evidence & rights](docs/DATA.md), [architecture](docs/ARCHITECTURE.md), and [roadmap & acceptance gates](docs/ROADMAP.md).
-4. Read [Codex workflow and tooling](docs/CODEX.md) and [cost-conscious multi-agent orchestration](docs/ORCHESTRATION.md). Run the first-session prompt in [START_HERE.md](START_HERE.md).
+4. Read [Codex workflow and tooling](docs/CODEX.md) and [cost-conscious multi-agent orchestration](docs/ORCHESTRATION.md). Use the current resume prompt in [START_HERE.md](START_HERE.md).
 5. Consult [seed stories](docs/SEED_STORIES.md) for verified starting points and research tasks.
 
 ## What makes it different
@@ -24,6 +24,6 @@ The experience should feel like an exceptionally well-produced interactive magaz
 
 ## Status
 
-Phase 0 is complete and Impression is approved. Phase 1 is in progress. The [project handover](docs/HANDOVER.md) covers the local development workflow and open checks. The [Codex Cloud migration guide](docs/CODEX_CLOUD_MIGRATION.md) covers reusable environment setup. See [project status](docs/STATUS.md) for the current gate.
+Phase 0 is complete. The owner rejected the Phase 1 creative treatment. The next review covers three [historical vault concepts](docs/decisions/0002-historical-vault.md). The [project handover](docs/HANDOVER.md) covers the local development workflow and open checks. The [Codex Cloud migration guide](docs/CODEX_CLOUD_MIGRATION.md) covers reusable environment setup. See [project status](docs/STATUS.md) for the current gate.
 
 This is an unofficial independent fan project, not affiliated with or endorsed by Manchester United, Scuderia Ferrari, Formula 1, or any media organisation.

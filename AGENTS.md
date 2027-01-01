@@ -25,8 +25,8 @@ Requirements met, data/asset provenance respected, tests pass or exceptions docu
 ## Cost-aware delegation
 Follow docs/ORCHESTRATION.md and the project .codex/ role profiles. Use Sol Medium coordinator, delegate only bounded tasks with clear benefit, maximum two concurrent workers, no nested agents. User explicitly authorizes role selection in the start prompt; verify actual runtime support. Astra Low is a short optional milestone critique, maximum one per milestone; premium Medium/High, more premium runs, Fast speed and purchases require user approval. Do not give an unlimited team the whole repo. All agents share the allowance; integrate and verify evidence, record actual model/effort where observable, stop at review gates.
 
-## First session
-See START_HERE.md. Begin with the planning/validation gate, not a bulk scaffold or full build.
+## Current gate — Phase 1 creative reset
+The owner rejected the Impression implementation. Phase 0 is complete. For concept work read docs/STATUS.md, docs/HANDOVER.md, docs/ORCHESTRATION.md and [the historical vault brief](docs/decisions/0002-historical-vault.md). Consult other evidence selectively. Keep studies separate from the application and preserve fixtures, validation, tests and infrastructure. Stop for owner selection before any implementation. This gate supersedes earlier kickoff prompts and Impression-specific visual acceptance instructions. Use the existing visual review checks against the new studies.
 
 ## Portable development and documentation
 - Read [docs/HANDOVER.md](docs/HANDOVER.md) and [docs/STATUS.md](docs/STATUS.md) before resuming a cloud or VPS task. Use the exact Node from `.nvmrc` and the lockfile. The repository skills in `.agents/skills/` cover development, visual review and library documentation.

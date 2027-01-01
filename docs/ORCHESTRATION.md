@@ -2,11 +2,15 @@
 
 Added 2027-01-01. Read with AGENTS.md, START_HERE.md, ROADMAP.md and CODEX.md. This replaces any earlier suggestion to use Astra High as the main planning model. The user is on Plus; preserve the shared allowance.
 
-## Run it
+## Current handoff
+
+For the Phase 1 reset use the [current resume prompt](../START_HERE.md) and [historical vault review budget](decisions/0002-historical-vault.md). The owner reported about 30% of a five-hour allowance consumed during the previous Astra Medium session. Keep the new root on Sol Medium Standard. Check role availability once and keep context small.
+
+## Original setup
 1. Open a Codex task on this repository. On mobile choose Codex and a cloud environment; if no suitable environment exists, on web/desktop select Work in > Cloud > Select environment > Create environment, select Vergo777/red-thread, review setup and publish the environment (not the website). You may also ask a default environment with GitHub access to check out this repository. For local Codex clone the repo and open the project in Desktop/CLI/IDE.
 2. Select **GPT-6.2 Sol, Medium, Standard** in the root session, if available. Trust this project only after inspecting its repo configuration. No extra permissions, untrusted plugin or paid service required. Confirm browser/design capabilities; optionally enable trusted plugins per CODEX.md.
 3. Start with START_HERE.md's prompt. It explicitly authorizes model/effort selection and focused delegation where supported. The coordinator should inspect available roles/models and report what is actually supported before doing substantial work.
-4. Proceed in the *same* root session: complete Phase 0, review the proposal, then tell Codex to proceed to Phase 1. At each gate, approve/refine the work and say continue next phase. No unattended all-phase run or automatic publication. If the task hits a usage limit or the session must change, use STATUS.md and committed artifacts to resume with a new Sol session.
+4. Phase 0 is complete. Resume at the current gate in STATUS.md. At each gate, approve/refine the work and say continue next phase. No unattended all-phase run or automatic publication. If the task hits a usage limit or the session must change, use STATUS.md and committed artifacts to resume with a new Sol session.
 
 ## Project-scoped role definitions
 The .codex/config.toml limits concurrently open worker threads to two and defaults to Sol Medium. Standalone .codex/agents/*.toml files define named roles. See [official subagent docs](https://learn.chatgpt.com/docs/agent-configuration/subagents) and [config basics](https://learn.chatgpt.com/docs/config-file/config-basic). Desktop/CLI/IDE document model/effort overrides; hosted web/mobile may expose a more limited interface and may not automatically honor local configuration layers. Do not falsely claim role config applies on every surface.

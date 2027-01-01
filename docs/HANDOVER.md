@@ -1,6 +1,6 @@
 # Project handover
 
-The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner approved **Impression** and authorized the Phase 1 slice. The current build is at the [Phase 1 acceptance gate](phase-1/REVIEW.md). Further phases and publication require approval.
+The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner rejected the Phase 1 presentation after review. The new brief is a vault for lifelong supporters of both teams. Start with the [creative decision](decisions/0002-historical-vault.md) and [current prompt](../START_HERE.md). The next deliverable is three concept studies. Preserve the application at `ca0ccb4` while the owner chooses a direction.
 
 ## Where work stands
 
@@ -8,7 +8,7 @@ The Red Thread is an independent static editorial project about Manchester Unite
 |---|---|
 | Phase 0 validation and art direction | Complete at `af51484`. The owner chose [Impression](phase-0/REVIEW.md). Both artboards and their responsive reference screenshots are in Git. |
 | Phase 1 implementation | Saved as unfinished work at `4ed7e49` on `phase-1/wip` and included in the migration review branch. Astro, static styles and artwork, the fixture, a working title-year detail mechanism, testing scripts and a checks workflow are present. |
-| Phase 1 acceptance | Awaiting owner review. The Cloud review corrected visual and keyboard defects and records the captured site, validation and remaining checks. [Review evidence](phase-1/REVIEW.md) · [Gate criteria](ROADMAP.md) |
+| Phase 1 acceptance | Rejected on creative grounds at the review of `ca0ccb4`. The Cloud review corrected visual and keyboard defects and records the captured site, validation and remaining checks. [Review evidence](phase-1/REVIEW.md) · [Gate criteria](ROADMAP.md) |
 | Phase 2 full pilot, Phase 3 broader chronology and Phase 4 launch | Backlog. See [ROADMAP.md](ROADMAP.md). No hosting configuration or production service is needed for this checkpoint. |
 
 ## Architecture and data
@@ -19,7 +19,7 @@ The Red Thread is an independent static editorial project about Manchester Unite
 - Source-backed comparison uses football season-ending year and F1 constructors’ calendar year. Keep the separate F1 engine and constructor IDs. Gold marks represent a computed relationship under a stated rule. Documented links such as Brawn and Vodafone enter in Phase 2. Publish only verified records in the relevant scope.
 - No runtime accounts, database, telemetry or third-party data calls. The original plates are local SVGs. Charter WOFF2 files are from Matthew Butterick’s conversion of the permissively released Bitstream Charter package. The original notice is bundled byte-for-byte under `src/styles/fonts`; the release archive SHA-256 is `b40297f1a615f94594bdad0995848eb2223fb53ccb4ea197cabf24439bd811c9`. [Charter source and licence notice](https://practicaltypography.com/charter.html)
 
-## Start and verify
+## Technical reproduction when needed
 
 From the repository root in the migration branch, provision the Node version in `.nvmrc`, then run:
 
@@ -36,9 +36,9 @@ If provisioning the pinned browser is blocked and an installed compatible Chromi
 
 ## Open review items
 
-- Review the [Phase 1 screenshots and test results](phase-1/REVIEW.md) for visual sign-off. That record tracks manual assistive-technology coverage.
+- The [previous screenshots and tests](phase-1/REVIEW.md) document the rejected baseline. Spoken screen-reader verification remains open.
 - The shared-date spread uses the approved original illustrations. Seán Murray’s Old Trafford photograph remains a candidate if the original can be retrieved, hashed and reviewed in an authorized session. The exact-date Monaco podium asset remains a commercial reference. [Rights register](phase-0/MEDIA.md)
 
 ## How to resume as coordinator
 
-Read `AGENTS.md`, [STATUS.md](STATUS.md) and the [Phase 1 acceptance evidence](phase-1/REVIEW.md). Address feedback within Phase 1 until the owner approves the gate. Use the budget and worker bounds in [ORCHESTRATION.md](ORCHESTRATION.md).
+Use [ORCHESTRATION.md](ORCHESTRATION.md) with the current creative brief. The previous Cloud task served a private Android preview on HTTP port 3000. Check the new environment’s portals before offering a preview. The earlier incidental-story mockups lived outside Git and their preview copy in `dist` is disposable. The brief records the reusable ideas. Save new concept evidence under `docs/phase-1/vault/` so it survives a rebuild.
