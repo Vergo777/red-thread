@@ -2,6 +2,10 @@
 
 The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner rejected the Phase 1 presentation after review. The new brief is a vault for lifelong supporters of both teams. Start with the [creative decision](decisions/0002-historical-vault.md) and [current prompt](../START_HERE.md). The next deliverable is three concept studies. Preserve the application at `ca0ccb4` while the owner chooses a direction.
 
+## Vault selection package
+
+The separate review branch starts at `23b28c1` and contains the [three studies and paired captures](phase-1/vault/REVIEW.md). The interaction paths are native links and page states. The results and chronology use sourced review samples alongside the validated 1999 pair and title flags. Select a concept before revisiting the Astro interface. See [status](STATUS.md) for the readout and [sources](phase-1/vault/sources.html) for the rights and evidence links.
+
 ## Where work stands
 
 | Work | State |

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <path d="M0 0v6" stroke="#e98876" stroke-opacity=".46" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="3" r=".6" fill="#f5b593" opacity=".28"/>
+      <circle cx="5" cy="1" r=".6" fill="#3a1419" opacity=".54"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h620v350H0z" fill="#87252f"/>
+  <circle cx="310" cy="175" r="127" fill="#a0353d"/>
+  <circle cx="310" cy="175" r="127" fill="url(#hatch)"/>
+  <g transform="translate(310 175) rotate(-22)" fill="none" stroke="#f3bb9d">
+    <path d="M-197-103h394v206h-394zm197 0v206m-197-158h70v110h-70m394-110h-70v110h70" stroke-width="2"/>
+    <circle r="48" stroke-width="2"/>
+    <circle r="3" fill="#f3bb9d"/>
+    <path d="M-215-121h430v242h-430z" stroke-opacity=".38" stroke-dasharray="2 5"/>
+  </g>
+  <path d="M12 12h596v326H12z" fill="none" stroke="#e8a48b" stroke-opacity=".44"/>
+  <path d="M0 0h620v350H0z" fill="url(#dots)"/>
+</svg>
