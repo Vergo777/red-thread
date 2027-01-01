@@ -24,6 +24,6 @@ The experience should feel like an exceptionally well-produced interactive magaz
 
 ## Status
 
-Project inception, 1 January 2027. This repository initially contains a build-ready specification, not an implemented application. No data downloads, archival image publication, hosting, paid accounts, or live integrations have been configured yet. The initial proposed stack is Astro + TypeScript with custom CSS and small interactive islands; a reproducible Python ingestion/analysis pipeline. Validate those decisions in the first Codex session.
+Phase 0 is ready for owner review. The pilot data audit, imagery register, responsive concept frames and proposed architecture are in the [Phase 0 review](docs/phase-0/REVIEW.md). See [project status](docs/STATUS.md) for checks, limits and the approval gate.
 
 This is an unofficial independent fan project, not affiliated with or endorsed by Manchester United, Scuderia Ferrari, Formula 1, or any media organisation.

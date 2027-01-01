@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="1" x2="1" y2="0" gradientTransform="rotate(31 .5 .5)">
+      <stop stop-color="#35111d"/>
+      <stop offset=".49" stop-color="#6f1e26"/>
+      <stop offset="1" stop-color="#ad3e36"/>
+    </linearGradient>
+    <linearGradient id="thread" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#df6450"/>
+      <stop offset=".5" stop-color="#fa8568"/>
+      <stop offset="1" stop-color="#be3e37"/>
+    </linearGradient>
+    <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M1 0v1m5 3v1m-3 2v1" stroke="#f0b28d" stroke-opacity=".14"/>
+      <path d="M0 4v1m7 1v1m-3-4v1" stroke="#211016" stroke-opacity=".23"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <path d="M0 0v5" stroke="#fa9a78" stroke-width=".65" stroke-opacity=".4"/>
+    </pattern>
+    <clipPath id="panel"><path d="M0 0h760v640H0z"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <path d="M0 0h760v640H0z" fill="url(#paper)"/>
+    <path d="M0 0h760v640H0z" fill="url(#grain)"/>
+    <path d="M326 0h434v640H326z" fill="#271118" opacity=".2"/>
+    <circle cx="605" cy="292" r="258" fill="#d45242" opacity=".68"/>
+    <circle cx="605" cy="292" r="258" fill="url(#hatch)"/>
+    <g transform="translate(169 286) rotate(-34)" fill="none" stroke="#f0b396" opacity=".72">
+      <rect x="-176" y="-281" width="352" height="562" stroke-width="2"/>
+      <path d="M-176 0h352m-280-281v76h208v-76m-208 562v-76h208v76" stroke-width="2"/>
+      <circle r="61" stroke-width="2"/>
+      <circle r="3" fill="#f0b396"/>
+      <path d="M-176-186h352m-352 93h352m-352 186h352m-352 93h352" stroke-opacity=".36"/>
+    </g>
+    <path d="M327 0v640" stroke="#e5ab8e" stroke-opacity=".55" stroke-dasharray="2 5"/>
+    <path d="M-6 457c129-13 179-72 258-104 56-23 107-31 181-22 72 9 130 49 192 26 59-22 68-89 8-136-43-34-104-50-110-89-8-57 86-87 149-52 45 25 51 76 90 78" fill="none" stroke="#2e1520" stroke-width="35" opacity=".48" transform="translate(3 12)"/>
+    <path d="M-6 457c129-13 179-72 258-104 56-23 107-31 181-22 72 9 130 49 192 26 59-22 68-89 8-136-43-34-104-50-110-89-8-57 86-87 149-52 45 25 51 76 90 78" fill="none" stroke="url(#thread)" stroke-width="28"/>
+    <path d="M-6 457c129-13 179-72 258-104 56-23 107-31 181-22 72 9 130 49 192 26 59-22 68-89 8-136-43-34-104-50-110-89-8-57 86-87 149-52 45 25 51 76 90 78" fill="none" stroke="#ffb291" stroke-width="1.5" opacity=".8" transform="translate(0 -7)"/>
+    <path d="M760 551c-138 12-225 19-298-40-60-49-51-132-125-162C232 306 124 426-9 399" fill="none" stroke="#320f1b" stroke-width="21" transform="translate(0 6)"/>
+    <path d="M760 551c-138 12-225 19-298-40-60-49-51-132-125-162C232 306 124 426-9 399" fill="none" stroke="#b13243" stroke-width="18"/>
+    <path d="M760 551c-138 12-225 19-298-40-60-49-51-132-125-162C232 306 124 426-9 399" fill="none" stroke="#ef7b6a" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <path d="M27 28h706v584H27z" stroke="#f2b195" stroke-opacity=".5" fill="none"/>
+    <path d="M26 45V27h18m672 0h18v18m0 547v20h-18m-672 0H26v-20" stroke="#f2b195" stroke-opacity=".9" stroke-width="1.4" fill="none"/>
+    <path d="M0 0h760v640H0z" fill="url(#grain)" opacity=".6"/>
+  </g>
+</svg>
