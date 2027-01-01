@@ -1,19 +1,10 @@
 # Project status
 
-**1 January 2027 — Phase 1 in progress. Codex Cloud migration prepared for review.**
+**Phase 1 acceptance gate. Owner visual review pending.**
 
-## Completed
+- Phase 0 remains complete at `af51484` with **Impression** approved. Phase 1 resumed from Cloud checkpoint `766024a` on `migration/codex-cloud`. [Design approval evidence](phase-0/REVIEW.md)
+- Cloud restored the checkout, locked dependencies, exact Node runtime, repository skills and role definitions. The Playwright CDN policy blocked the pinned browser download. System Chromium passed with an explicit local override. A Sol Medium source-researcher equivalent was requested for one bounded rights review. The session did not expose independent confirmation of the executing model or effort.
+- Completed the Impression homepage refinements, keyboard chapter focus, clearer selected-year feedback and more descriptive evidence links. The date spread uses original illustrations. Formatting, typecheck, six fixture cases, two builds and five Playwright tests per base path passed.
+- The acceptance evidence includes the browser captures, visual rubric, public source checks and mobile performance measurements. Manual spoken screen-reader coverage remains open. [Phase 1 acceptance review](phase-1/REVIEW.md) · [Handover](HANDOVER.md)
 
-- Phase 0 validated the pinned OpenFootball and F1DB pilot, the 16 May 1999 results, the six shared title years and six story seeds. The owner approved **Impression**. [Phase 0 review and screenshots](phase-0/REVIEW.md) · [Pilot data and coverage](phase-0/DATA-AUDIT.md)
-- Preserved the first static Astro implementation, verified data fixture, title chart and evidence anchors, local fonts and illustrations, browser tests and CI definition as `phase-1/wip` at `4ed7e49`.
-- Prepared the reusable Cloud setup, development and review skills, staged-file secret check, and migration guidance on `migration/codex-cloud`. [Migration guide](CODEX_CLOUD_MIGRATION.md) · [Project handover](HANDOVER.md)
-
-## Observed checks and open work
-
-- Phase 0 concept inspection passed the documented Chromium viewport and interaction checks. The migration worktree passed the fixture tests, Astro typecheck and both builds. All five Playwright checks passed at both `/` and `/red-thread/`. Phase 1 visual and accessibility sign-off remains pending.
-- The migration branch fixes the WIP axe typing diagnostic and forces preview to stay attached to Playwright. The formatter exited with an illegal instruction on the VPS. Resume with these checks, finish art/media review and capture implementation evidence. [Outstanding work and reproduction](HANDOVER.md#known-issues-and-next-work)
-- Cloud needs a reviewed ref reachable on GitHub and a new-task smoke check. The default build and tests need no private integrations or production configuration.
-
-## Next gate
-
-Review the migration branch. Once the reviewed ref is available in the reusable Cloud environment, continue the existing Phase 1 work under the approved art direction. Stop at the Phase 1 gate. Publication and production infrastructure changes are outside this migration.
+The next decision is Phase 1 sign-off. Keep Phase 2 and deployment pending owner approval.

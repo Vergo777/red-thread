@@ -9,37 +9,83 @@ const displayDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 }).format(new Date(dateLocal));
 const season = match.season.replace("/", "–");
-const leagueReview = match.evidence.find(({ sourceId }) => sourceId === "premier-league");
-const raceClassification = race.evidence.find(({ sourceId }) => sourceId === "formula-one");
-if (!leagueReview || !raceClassification) throw new Error("Shared date needs both official references");
+const leagueReview = match.evidence.find(
+  ({ sourceId }) => sourceId === "premier-league",
+);
+const raceClassification = race.evidence.find(
+  ({ sourceId }) => sourceId === "formula-one",
+);
+if (!leagueReview || !raceClassification)
+  throw new Error("Shared date needs both official references");
 ---
 
-<section class="same-day paper" id="shared-date" aria-labelledby="shared-date-title">
+<section
+  class="same-day paper"
+  id="shared-date"
+  tabindex="-1"
+  aria-labelledby="shared-date-title"
+>
   <div class="spread">
-    <div class="section-rule"><span>Same calendar day</span><span>Match and race</span></div>
+    <div class="section-rule">
+      <span>Same calendar day</span>
+      <span>Match and race</span>
+    </div>
     <header class="same-day-heading">
-      <h2 id="shared-date-title"><time datetime={dateLocal}>{displayDate}</time></h2>
+      <h2 id="shared-date-title">
+        <time datetime={dateLocal}>{displayDate}</time>
+      </h2>
       <p>A day shared in red</p>
     </header>
     <div class="date-pair">
       <article class="date-event">
-        <Illustration class="date-plate" file="field-plate" description="Football pitch geometry" />
-        <p class="venue">Football <span aria-hidden="true">/</span> {match.venue}</p>
-        <h3>United {match.homeGoals}–{match.awayGoals} Tottenham</h3>
-        <p class="event-copy">Manchester United won the Premier League title on the final day of the {season} season.</p>
-        <a class="text-link" href={leagueReview.url}>Premier League season review <span aria-hidden="true">↗</span></a>
+        <Illustration
+          class="date-plate"
+          file="field-plate"
+          description="Football pitch geometry"
+        />
+        <p class="venue">
+          Football <span aria-hidden="true">/</span> {match.venue}
+        </p>
+        <h3>
+          United {match.homeGoals}–{match.awayGoals} Tottenham
+        </h3>
+        <p class="event-copy">
+          Manchester United won the Premier League title on the final day of the{" "}
+          <span class="season">{season}</span> season.
+        </p>
+        <a class="text-link" href={leagueReview.url}>
+          Premier League season review
+        </a>
       </article>
       <article class="date-event">
-        <Illustration class="date-plate" file="race-plate" description="Abstract racing trajectory" />
-        <p class="venue">Formula 1 <span aria-hidden="true">/</span> Monte Carlo</p>
-        <h3>Ferrari {first.rank}–{second.rank} in Monaco</h3>
-        <p class="event-copy">{first.driver.label} won the {race.grandPrix.label}, with {second.driver.label} second for Ferrari.</p>
-        <a class="text-link" href={raceClassification.url}>Formula 1 race classification <span aria-hidden="true">↗</span></a>
+        <Illustration
+          class="date-plate"
+          file="race-plate"
+          description="Abstract racing trajectory"
+        />
+        <p class="venue">
+          Formula 1 <span aria-hidden="true">/</span> Monte Carlo
+        </p>
+        <h3>
+          Ferrari {first.rank}–{second.rank} in Monaco
+        </h3>
+        <p class="event-copy">
+          {first.driver.label} won the {race.grandPrix.label}, with{" "}
+          {second.driver.label} second for Ferrari.
+        </p>
+        <a class="text-link" href={raceClassification.url}>
+          Formula 1 race classification
+        </a>
       </article>
     </div>
     <div class="date-note">
-      <p><strong>Same calendar day.</strong> The match and race share the local date {displayDate}.</p>
-      <a class="text-link" href={`#evidence-${race.season}`}>See {race.season} in the Tapestry <span aria-hidden="true">→</span></a>
+      <p>
+        <strong>Same calendar day.</strong> The match and race share the local
+        date {displayDate}.
+      </p>
+      <a class="text-link" href={`#evidence-${race.season}`}>
+        See {race.season} in the Tapestry <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>

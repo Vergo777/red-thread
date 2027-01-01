@@ -1,6 +1,6 @@
 # Project handover
 
-Prepared 1 January 2027 for Codex Cloud migration review. The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner approved the **Impression** direction and authorized the Phase 1 slice. More phases and publication still require their own review.
+The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner approved **Impression** and authorized the Phase 1 slice. The current build is at the [Phase 1 acceptance gate](phase-1/REVIEW.md). Further phases and publication require approval.
 
 ## Where work stands
 
@@ -8,7 +8,7 @@ Prepared 1 January 2027 for Codex Cloud migration review. The Red Thread is an i
 |---|---|
 | Phase 0 validation and art direction | Complete at `af51484`. The owner chose [Impression](phase-0/REVIEW.md). Both artboards and their responsive reference screenshots are in Git. |
 | Phase 1 implementation | Saved as unfinished work at `4ed7e49` on `phase-1/wip` and included in the migration review branch. Astro, static styles and artwork, the fixture, a working title-year detail mechanism, testing scripts and a checks workflow are present. |
-| Phase 1 acceptance | Pending. Root and repository-subpath builds and Playwright tests passed after the migration branch repaired axe typing and preview process setup. Type and fixture checks passed. Formatter, visual and asset work remain below. The detailed Phase 1 gate remains in [ROADMAP.md](ROADMAP.md). |
+| Phase 1 acceptance | Awaiting owner review. The Cloud review corrected visual and keyboard defects and records the captured site, validation and remaining checks. [Review evidence](phase-1/REVIEW.md) · [Gate criteria](ROADMAP.md) |
 | Phase 2 full pilot, Phase 3 broader chronology and Phase 4 launch | Backlog. See [ROADMAP.md](ROADMAP.md). No hosting configuration or production service is needed for this checkpoint. |
 
 ## Architecture and data
@@ -32,13 +32,13 @@ npm run dev -- --host 127.0.0.1 --port 4321
 
 The page is available at loopback port 4321. For review checks use `npm run format:check`, `npm run check`, `npm test`, `npm run build`, then `npm run test:e2e`. Repeat build and browser tests with `RED_THREAD_BASE=/red-thread` on both commands. The browser runner owns its separate preview on 4317. [Cloud and network setup](CODEX_CLOUD_MIGRATION.md)
 
-## Known issues and next work
+If provisioning the pinned browser is blocked and an installed compatible Chromium is available, set `RED_THREAD_CHROMIUM_EXECUTABLE` to its executable path for `npm run test:e2e`. Leave the variable unset for the pinned CI browser. In this Cloud instance, the exact Node runtime was restored under `/workspace/red-thread-tools/node-v24.12.0-linux-x64/bin` and can be prepended to `PATH`.
 
-1. Diagnose the formatter’s `Illegal instruction` on the VPS and rerun `npm run format:check` in the Cloud runtime. The bootstrap does not declare a format or typecheck pass.
-2. Complete implementation visual review in Browser Use or Chromium. The migration smoke suite passed five tests at each base path and exercised the data, keyboard, touch, reduced motion, no JavaScript, Back, deep links, local paths, decoded media, axe and responsive overflow. Phase 0 Chromium screenshots are design reference evidence. Capture Phase 1 native-size screenshots and compare the cover, chapter, shared date and chart. Check 200% zoom, actual screen-reader behavior, external sources and throttled mobile performance.
-3. Finish the image decision from the [rights register](phase-0/MEDIA.md). The WIP uses the approved illustrations for both sides. The reviewed Seán Murray image is a candidate for Old Trafford. Fetch the authorised original again in a scoped session, record its digest, inspect the crop, retain the correct licence/credit, and make derivatives only after review. The exact-date Monaco result should use original art in the absence of a licensed archive photo. A period Ferrari figure belongs in separately captioned context.
-4. Reconcile actual captures with the [Impression storyboard](phase-0/design/README.md) and record accepted differences. Update status and obtain the Phase 1 milestone review. The Phase 2 CSV release checksum, adapter parity, complete date explorer and later stories remain downstream.
+## Open review items
+
+- Review the [Phase 1 screenshots and test results](phase-1/REVIEW.md) for visual sign-off. That record tracks manual assistive-technology coverage.
+- The shared-date spread uses the approved original illustrations. Seán Murray’s Old Trafford photograph remains a candidate if the original can be retrieved, hashed and reviewed in an authorized session. The exact-date Monaco podium asset remains a commercial reference. [Rights register](phase-0/MEDIA.md)
 
 ## How to resume as coordinator
 
-Open `migration/codex-cloud` or the reviewed successor branch in a fresh Cloud task once GitHub can see it. Read `AGENTS.md`, then `STATUS.md`, this handover, and the relevant scope and acceptance gate. Ask the coordinator to resume Phase 1 from the checkpoint and run the prerequisite checks. Use the budget and worker bounds in [ORCHESTRATION.md](ORCHESTRATION.md). Keep evidence and decisions in Git so future sessions can resume from a specific ref.
+Read `AGENTS.md`, [STATUS.md](STATUS.md) and the [Phase 1 acceptance evidence](phase-1/REVIEW.md). Address feedback within Phase 1 until the owner approves the gate. Use the budget and worker bounds in [ORCHESTRATION.md](ORCHESTRATION.md).
