@@ -32,6 +32,14 @@ export const vaultSources = {
     label: "David Dixon · the Munich Clock at Old Trafford",
     url: "https://www.geograph.org.uk/photo/5671544",
   },
+  wembley: {
+    label: "Manchester United · 1968 European Cup final",
+    url: "https://www.manutd.com/en/news/wembley-100-year-anniversary-united-history-at-wembley",
+  },
+  barcelona: {
+    label: "Manchester United · the final in Barcelona",
+    url: "https://www.manutd.com/en/news/glory-days-how-man-utd-won-champions-league-final-in-1999",
+  },
   lauda: {
     label: "Formula 1 · Lauda’s return at Monza",
     url: "https://www.formula1.com/en/latest/article/niki-laudas-1976-comeback-at-monza-f1s-best-drives-7.2unsQDzPIUws9wefP9N27Y.2unsQDzPIUws9wefP9N27Y",
@@ -111,81 +119,11 @@ export const archivePhotos = {
 
 export type ArchivePhoto = (typeof archivePhotos)[keyof typeof archivePhotos];
 
-export type ExhibitSlug =
-  | "stretford-end"
-  | "monza"
-  | "munich-clock"
-  | "before-barcelona"
-  | "ross-brawn";
-
-interface Exhibit {
-  type: string;
-  title: string;
-  summary: string;
-  anchor: string;
-  related: ExhibitSlug;
-  relatedLabel: string;
-  paragraphs?: string[];
-  citations?: Citation[];
-}
-
-const { unitedHistory, clock, munich, brawn, fandom } = vaultSources;
+const { fandom, brawn } = vaultSources;
 
 export const exhibits = {
-  "stretford-end": {
-    type: "Supporters · Manchester",
-    title: "The Stretford End",
-    summary: "A view from the stand behind the goal at Old Trafford.",
-    anchor: "open-stretford",
-    related: "monza",
-    relatedLabel: "Follow the crowd to Monza",
-    paragraphs: [
-      "United moved to Old Trafford in 1910. In HonorTheKing’s photograph of the Stretford End, the stand itself fills the frame. The roof and the rows beneath it give a sense of how many people a single end of the ground can hold.",
-      "At Monza, a photograph from a different year records a crowd taking up a different kind of space. The grandstands give way to the straight beneath the podium.",
-    ],
-    citations: [unitedHistory],
-  },
-  monza: {
-    type: "Supporters · Monza · 2011",
-    title: "Below the podium",
-    summary: "A crowd gathers on the straight after the Italian Grand Prix.",
-    anchor: "open-monza",
-    related: "stretford-end",
-    relatedLabel: "Explore the Stretford End",
-    paragraphs: [
-      "Nic Redhead’s photograph shows spectators gathered beneath the podium after the 2011 Italian Grand Prix. Seen from above the crowd, the straight becomes a place to stand and watch as the race gives way to the ceremony.",
-      "Seen alongside the Stretford End, the photograph invites a comparison between two ways of gathering. The scenes come from different years.",
-    ],
-  },
-  "munich-clock": {
-    type: "Objects · Manchester",
-    title: "A clock for remembrance",
-    summary: "An Old Trafford memorial to the people who died in 1958.",
-    anchor: "open-clock",
-    related: "stretford-end",
-    relatedLabel: "Explore Old Trafford’s Stretford End",
-    paragraphs: [
-      "On 6 February 1958, a plane carrying the United party crashed after refuelling at Munich. Twenty-three people died, including eight United players. The dead also included club staff, journalists, crew and other passengers.",
-      "The memorial clock was unveiled at Old Trafford in 1960. PeeJay2K3 photographed it in 2009, more than half a century after the crash.",
-    ],
-    citations: [munich, clock],
-  },
-  "before-barcelona": {
-    type: "Same calendar day · 16 May 1999",
-    title: "Before Barcelona",
-    summary:
-      "A title clincher at Old Trafford and two Ferraris on the Monaco podium.",
-    anchor: "open-1999",
-    related: "ross-brawn",
-    relatedLabel: "See the Brawn exhibit from 2003",
-  },
+  "munich-clock": { title: "A clock for remembrance" },
   "ross-brawn": {
-    type: "Documented human connection · 2003",
-    title: "The United fan on Ferrari’s pit wall",
-    summary: "Ross Brawn’s account of a conversation with Michael Schumacher.",
-    anchor: "open-brawn",
-    related: "stretford-end",
-    relatedLabel: "Explore United’s supporter culture",
     paragraphs: [
       "In May 2003, speaking during the Spanish Grand Prix weekend, Ferrari technical director Ross Brawn named Manchester United as his favourite football club.",
       "In June, Autosport relayed Brawn’s account of talking with Michael Schumacher about United’s comeback in the title race against Arsenal. Brawn saw an example of a team finding a response under pressure while Ferrari was having a difficult start of its own.",
@@ -193,10 +131,4 @@ export const exhibits = {
     ],
     citations: [fandom, brawn],
   },
-} satisfies Record<ExhibitSlug, Exhibit>;
-
-export const homeUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
-
-export function archiveUrl(slug: ExhibitSlug) {
-  return `${homeUrl}archive/${slug}/`;
-}
+};

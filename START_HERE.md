@@ -1,6 +1,6 @@
 # Resume The Red Thread
 
-Select GPT-6.2 Sol, Medium effort, Standard speed. Resume from the Phase 1 hybrid branch and open [status](docs/STATUS.md), [handover](docs/HANDOVER.md) and the [hybrid decision](docs/decisions/0003-tapestry-archive-hybrid.md). The owner has selected the visual direction. The current gate is review of the Phase 1 implementation.
+Select GPT-6.2 Sol, Medium effort, Standard speed. Resume from the Phase 1 hybrid branch and open [status](docs/STATUS.md), [handover](docs/HANDOVER.md) and the [single-page decision](docs/decisions/0004-single-page-longform.md). The owner has selected the visual direction. The current gate is review of the Phase 1 implementation.
 
 ## Historical Phase 0 instructions
 

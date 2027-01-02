@@ -1,26 +1,18 @@
----
-import { homeUrl } from "../content/vault.ts";
-
-interface Props {
-  archive: boolean;
-}
-
-const { archive } = Astro.props;
-const origin = archive ? homeUrl : "";
----
-
 <a class="skip-link" href="#main">
   Skip to the story
 </a>
 <header class="masthead">
-  <div class="spread masthead-inner">
-    <a class="wordmark" href={archive ? homeUrl : "#main"}>
-      <span aria-hidden="true"></span>The Red Thread
+  <div class="masthead-inner">
+    <a class="wordmark" href="#cover">
+      The Red Thread
     </a>
-    <nav aria-label="Publication">
-      <a href={`${origin}#prologue`}>Tapestry</a>
-      <a href={`${origin}#archive`}>Archive</a>
-      <a href={`${origin}#tapestry`}>Jump to a year</a>
+    <nav aria-label="Jump to a chapter">
+      <a href="#prologue">Origins</a>
+      <a href="#shared-date">1999</a>
+      <a href="#tapestry">Years</a>
+      <a class="source-nav" href="#sources">
+        Sources
+      </a>
     </nav>
   </div>
 </header>

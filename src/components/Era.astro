@@ -3,34 +3,22 @@ interface Props {
   id: string;
   date: string;
   title: string;
-  deck: string;
-  tone: "origins" | "memorial" | "crossing" | "split" | "closing";
+  tone?: "paper" | "memorial" | "closing";
 }
 
-const { id, date, title, deck, tone } = Astro.props;
+const { id, date, title, tone = "paper" } = Astro.props;
 const heading = `${id}-heading`;
 ---
 
 <section
-  class:list={["era", `era-${tone}`]}
+  class:list={["chapter", `chapter-${tone}`]}
   id={id}
   tabindex="-1"
   aria-labelledby={heading}
 >
-  <div class="spread">
-    <header class="era-heading">
-      <p class="eyebrow">{date}</p>
-      <h2 id={heading}>{title}</h2>
-      <p class="era-deck">{deck}</p>
-    </header>
-    <div class="era-tracks">
-      <article class="era-track united-track" aria-label="Manchester United">
-        <slot name="united" />
-      </article>
-      <article class="era-track ferrari-track" aria-label="Scuderia Ferrari">
-        <slot name="ferrari" />
-      </article>
-    </div>
-    <slot />
-  </div>
+  <header class="chapter-heading reading-width">
+    <p class="eyebrow">{date}</p>
+    <h2 id={heading}>{title}</h2>
+  </header>
+  <slot />
 </section>

@@ -1,6 +1,6 @@
 # Project handover
 
-The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner selected the Living Tapestry and Red Archive hybrid after rejecting the Impression presentation. The present gate is Phase 1 owner review. [Hybrid decision](decisions/0003-tapestry-archive-hybrid.md) · [Implementation review](phase-1/hybrid/REVIEW.md) · [Status](STATUS.md)
+The Red Thread is an independent static editorial project about Manchester United and Scuderia Ferrari. The owner selected the Living Tapestry and Red Archive hybrid after rejecting the Impression presentation. The first implementation was rejected and rebuilt as one article. The present gate is Phase 1 owner review. [Single-page decision](decisions/0004-single-page-longform.md) · [Current implementation review](phase-1/single-page/REVIEW.md) · [Status](STATUS.md)
 
 ## Where work stands
 
@@ -10,10 +10,10 @@ The Red Thread is an independent static editorial project about Manchester Unite
 
 ## Architecture and data
 
-- Astro static output with TypeScript and custom CSS. `src/pages/index.astro` assembles the chronology, exhibition list, title comparison and sources. `src/pages/archive/[slug].astro` builds the five stand-alone exhibits from `src/content/vault.ts`. Root, base path and cross-route fragments are generated from the existing Astro base setting. [Static architecture decision](decisions/0001-static-editorial-and-pinned-data.md)
+- Astro static output with TypeScript and custom CSS. `src/pages/index.astro` assembles the chronology, exhibition list, title comparison and sources. `src/pages/archive/[slug].astro` preserves five previous exhibit URLs as redirects to inline sections. `src/content/vault.ts` holds the editorial sources and credits. Redirects respect the existing Astro base setting. [Static architecture decision](decisions/0001-static-editorial-and-pinned-data.md)
 - The existing schema, validation and join produce one same-date pair and ten title records per competition covering 1999–2008. United beat Tottenham 2–1 on 16 May 1999, while Schumacher and Irvine finished P1 and P2 for Ferrari at Monaco. The shared title years are 1999, 2000, 2001, 2003, 2007 and 2008. Date and season-ending-year comparisons remain distinct.
-- The year lookup uses static fragment links, CSS state and an accessible native disclosure table. The Archive reading path works with ordinary links. Wider dates and supporter accounts are editorial context cited beside their copy.
-- Artwork is local. The cover and memorial use original illustrated plates from the approved studies. Linked documentary candidates are credited in the exhibits. The Cloud network rejected the original, so licensed photo files and their final crop review remain open.
+- The year lookup uses static fragment links, CSS state and an accessible native disclosure table. The prose, inline Archive exhibits and year comparison share one document and use ordinary fragment links. Wider dates and supporter accounts are editorial context cited beside their copy.
+- Artwork is local. The cover is new original abstract textile art. The supporter and memorial plates are original illustrations from the approved studies. Linked documentary candidates are credited in the exhibits. The Cloud network rejected the original, so licensed photo files and their final crop review remain open.
 
 ## Start and verify
 

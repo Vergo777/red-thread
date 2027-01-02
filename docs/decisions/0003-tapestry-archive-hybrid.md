@@ -1,6 +1,6 @@
 # 0003 — The Tapestry and Red Archive hybrid
 
-**Owner selected the hybrid at the Phase 1 creative review.**
+**Owner selected the hybrid at the Phase 1 creative review. The first implementation’s separate exhibit pages were superseded by [decision 0004](0004-single-page-longform.md).**
 
 Use the Living Tapestry as the opening and running chronology. The Red Archive opens selected dates, people and objects as separate static exhibits. Each exhibit links back to a named position in the chronology and can be shared directly. The time-first entry is **Jump to a year**, using the existing audited title comparison and its individually addressable year states.
 

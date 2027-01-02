@@ -1,8 +1,6 @@
 ---
-import { mediaBase } from "../content/media.ts";
-import { archivePhotos, homeUrl, vaultSources } from "../content/vault.ts";
+import { archivePhotos, vaultSources } from "../content/vault.ts";
 import { sharedDate } from "../data/index.ts";
-import Illustration from "./Illustration.astro";
 import PhotoCredit from "./PhotoCredit.astro";
 
 const { dateLocal, match, race } = sharedDate;
@@ -27,73 +25,75 @@ if (!leagueReview || !raceClassification)
   tabindex="-1"
   aria-labelledby="shared-date-title"
 >
-  <div class="spread">
-    <h2 id="shared-date-title" class="same-day-date">
-      <time datetime={dateLocal}>{displayDate}</time>
-    </h2>
-    <div class="date-pair">
-      <article class="date-event">
-        <p class="eyebrow">Premier League · {match.venue}</p>
-        <h3>
-          United{" "}
-          <strong>
-            {match.homeGoals}–{match.awayGoals}
-          </strong>{" "}
-          Tottenham
-        </h3>
-        <Illustration
-          class="date-plate"
-          file="field-plate"
-          description="Football pitch geometry"
-        >
-          <PhotoCredit slot="credit" photo={archivePhotos.title} />
-        </Illustration>
-        <p class="event-copy">
-          Andy Cole’s goal made United champions by one point over Arsenal. The
-          FA Cup and European Cup finals still lay ahead.
-        </p>
-        <a class="text-link" href={leagueReview.url}>
-          Premier League season review
-        </a>
-        <a class="text-link" href={vaultSources.cole.url}>
-          How the final day unfolded
-        </a>
-      </article>
-      <article class="date-event">
-        <p class="eyebrow">Formula 1 · Monte Carlo</p>
-        <h3>
-          Ferrari{" "}
-          <strong>
-            {first.rank}–{second.rank}
-          </strong>{" "}
-          in Monaco
-        </h3>
-        <figure
-          class="finish-figure"
-          style={`--race-art: url("${mediaBase}/race-plate.svg")`}
-        >
-          <ol class="finish">
-            {race.classifications.map(({ rank, driver }) => (
-              <li>
-                <b>P{rank}</b> {driver.label}
-              </li>
-            ))}
-          </ol>
-          <figcaption>
-            Original circuit motif / Monaco race classification
-          </figcaption>
-        </figure>
-        <p class="event-copy">
-          The race and match share a local calendar date. Ferrari clinched the
-          constructors’ title later in the season.
-        </p>
-        <a class="text-link" href={raceClassification.url}>
-          Formula 1 race classification
-        </a>
-        <a class="text-link" href={`${homeUrl}#evidence-${race.season}`}>
-          Compare the {race.season} titles <span aria-hidden="true">→</span>
-        </a>
-      </article>
-    </div>
+  <header class="spread same-day-head">
+    <p class="eyebrow">
+      <time datetime={dateLocal}>{displayDate}</time>{" "}
+      <span aria-hidden="true">/</span> A shared date
+    </p>
+    <h2 id="shared-date-title">Before Barcelona</h2>
+    <p>
+      One Sunday, a league title at Old Trafford and two Ferraris on the Monaco
+      podium.
+    </p>
+  </header>
+  <div class="spread date-pair">
+    <article class="date-event">
+      <p class="eyebrow">Premier League · {match.venue}</p>
+      <h3>United take the title</h3>
+      <figure class="result">
+        <dl class="result-lines">
+          <div>
+            <dt>Manchester United</dt>
+            <dd>{match.homeGoals}</dd>
+          </div>
+          <div>
+            <dt>Tottenham Hotspur</dt>
+            <dd>{match.awayGoals}</dd>
+          </div>
+        </dl>
+        <figcaption>
+          Premier League · Full time
+          <PhotoCredit photo={archivePhotos.title} />
+        </figcaption>
+      </figure>
+      <p class="event-copy">
+        Tottenham took the lead. David Beckham equalised before half-time and
+        Andy Cole, on as a substitute, scored the winner. United finished one
+        point ahead of Arsenal. Ten days later, they completed the Treble
+        against Bayern Munich in Barcelona.
+      </p>
+      <a class="text-link" href={leagueReview.url}>
+        Premier League season review
+      </a>
+      <a class="text-link" href={vaultSources.barcelona.url}>
+        United’s account of the final
+      </a>
+    </article>
+    <article class="date-event">
+      <p class="eyebrow">Formula 1 · Monte Carlo</p>
+      <h3>A Ferrari one-two</h3>
+      <figure class="result">
+        <ol class="result-lines">
+          {race.classifications.map(({ rank, driver }) => (
+            <li>
+              <span>{driver.label}</span>
+              <b>P{rank}</b>
+            </li>
+          ))}
+        </ol>
+        <figcaption>Monaco Grand Prix · Finish</figcaption>
+      </figure>
+      <p class="event-copy">
+        {first.driver.label} won the race, with {second.driver.label} second.
+        Ferrari clinched the constructors’ title later in the season. United’s
+        title-clinching match and the Monaco race shared a local calendar date.
+      </p>
+      <a class="text-link" href={raceClassification.url}>
+        Formula 1 race classification
+      </a>
+      <a class="text-link" href={`#evidence-${race.season}`}>
+        Compare the {race.season} titles <span aria-hidden="true">↓</span>
+      </a>
+    </article>
   </div>
 </section>
