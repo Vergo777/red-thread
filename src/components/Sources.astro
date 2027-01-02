@@ -12,19 +12,23 @@ import { cutoff, sources } from "../data/index.ts";
     <p class="eyebrow">Evidence and credits</p>
     <h2 id="sources-title">Sources and method</h2>
     <p>
-      The match and race date is the calendar date at each venue. The title
-      chart compares the ending year of each Premier League season with the
+      The match and race date is the calendar date at each venue. The reference
+      table compares the ending year of each Premier League season with the
       Formula 1 calendar year, using the constructors’ championship for Ferrari.
     </p>
     <h3>Coverage</h3>
     <p>
       The reviewed data contains one match and race pair on 16 May 1999 and the
-      completed title records for comparison years 1999–2008. Years without a
-      mark are verified seasons that the featured team did not win. Other
-      chapters are sourced editorial excerpts and have their own citations.
-      Fixture reviewed <time datetime={cutoff}>1 January 2027</time>.
+      completed title records for comparison years 1999–2008. The longer
+      waiting-period and leadership graphics use separately cited editorial
+      records, not expanded fixture coverage; the waiting comparison is fixed at
+      the end of 2026. Other chapters link to their own sources. Fixture
+      reviewed <time datetime={cutoff}>1 January 2027</time>.
     </p>
     <h3>Records</h3>
+    <p>
+      <a href="#tapestry">Reference: the original 1999–2008 title records</a>
+    </p>
     <ul>
       {sources.map((source) => (
         <li>
@@ -51,9 +55,11 @@ import { cutoff, sources } from "../data/index.ts";
     </p>
     <h3>Image credits</h3>
     <p>
-      Original cover illustration by The Red Thread. The photographs are resized
-      from Creative Commons originals. Each caption links its source and licence
-      and identifies crops. The date in each caption describes the scene.
+      Original cover illustration by The Red Thread. Documentary photographs are
+      resized from Creative Commons or public-domain originals. Each caption
+      links its source and licence and identifies crops. The date in each
+      caption describes the scene; contextual images are not photographs of the
+      reported event. No photographs of the interviewed supporters are implied.
     </p>
     <p class="independence-note">
       The Red Thread is an independent editorial project with no affiliation

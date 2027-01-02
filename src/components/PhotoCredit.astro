@@ -3,13 +3,14 @@ import type { ArchivePhoto } from "../content/photos.ts";
 
 interface Props {
   photo: ArchivePhoto;
+  cropped?: boolean;
 }
 
-const { photo } = Astro.props;
+const { photo, cropped = false } = Astro.props;
 const source =
   "https://commons.wikimedia.org/wiki/File:" +
   encodeURIComponent(photo.sourceFile);
-const license = `https://creativecommons.org/licenses/by-sa/${photo.licenseVersion}/`;
+const license = `https://creativecommons.org/licenses/${photo.licenseKind ?? "by-sa"}/${photo.licenseVersion}/`;
 ---
 
 <span class="photo-credit">
@@ -18,9 +19,11 @@ const license = `https://creativecommons.org/licenses/by-sa/${photo.licenseVersi
   </a>
   <span aria-hidden="true"> · </span>
   {photo.licenseVersion ? (
-    <a href={license}>CC BY-SA {photo.licenseVersion}</a>
+    <a href={license}>
+      CC {photo.licenseKind === "by" ? "BY" : "BY-SA"} {photo.licenseVersion}
+    </a>
   ) : (
     <a href={source + "#Licensing"}>Public domain (photographer dedication)</a>
   )}
-  <span> · WebP conversion{photo.position && ", cropped in display"}</span>
+  <span> · WebP conversion{cropped && ", cropped in display"}</span>
 </span>

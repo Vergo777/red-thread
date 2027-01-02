@@ -6,10 +6,11 @@ import PhotoCredit from "./PhotoCredit.astro";
 interface Props {
   photo: ArchivePhoto;
   id?: string;
+  contained?: boolean;
 }
 
-const { photo, id } = Astro.props;
-const fullBleed = Boolean(photo.position);
+const { photo, id, contained = false } = Astro.props;
+const fullBleed = Boolean(photo.position) && !contained;
 ---
 
 <figure
@@ -33,6 +34,6 @@ const fullBleed = Boolean(photo.position);
   />
   <figcaption>
     {photo.caption}
-    <PhotoCredit photo={photo} />
+    <PhotoCredit photo={photo} cropped={fullBleed || contained} />
   </figcaption>
 </figure>

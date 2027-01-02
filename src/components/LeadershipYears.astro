@@ -1,0 +1,76 @@
+---
+import { featureSources as f, leaders } from "../content/feature.ts";
+import Citations from "./Citations.astro";
+const first = 1986;
+const last = 2013;
+const percent = (year: number) => ((year - first) / (last - first)) * 100;
+const ticks = [1986, 1993, 2000, 2006, 2013];
+---
+
+<figure
+  class="spread feature-graphic leadership-graphic"
+  aria-labelledby="leaders-title"
+>
+  <figcaption>
+    <p class="eyebrow">Building a champion</p>
+    <h3 id="leaders-title">Success took years</h3>
+    <p>
+      Ferguson was already in his seventh season when United won the league.
+      Ferrari assembled its championship-winning leadership over several
+      seasons. The gold marks indicate a first championship in the selected
+      role, not every later victory.
+    </p>
+  </figcaption>
+  <div class="leadership-axis" aria-hidden="true">
+    {ticks.map((year) => (
+      <span style={`--x: ${percent(year)}%`}>{year}</span>
+    ))}
+  </div>
+  <div class="leadership-rows">
+    {leaders.map((person) => (
+      <div class:list={["leader-row", person.sport]}>
+        <div class="leader-label">
+          <strong>{person.name}</strong>
+          <span>
+            {person.role} · {person.start}–{person.end}
+          </span>
+        </div>
+        <div class="leader-track" aria-hidden="true">
+          <span
+            class="leader-tenure"
+            style={`--start: ${percent(person.start)}%; --length: ${percent(person.end) - percent(person.start)}%`}
+          ></span>
+          {person.titles.map((title) => (
+            <span
+              class="leader-title"
+              style={`--x: ${percent(title.year)}%`}
+            ></span>
+          ))}
+        </div>
+        <p class="leader-milestones">
+          {person.titles.map((title) => (
+            <span>
+              <strong>{title.year}</strong> {title.label}
+            </span>
+          ))}
+        </p>
+      </div>
+    ))}
+  </div>
+  <p class="graphic-note">
+    Roles differ: Ferguson managed a football team, Todt led Ferrari's sporting
+    organisation (his formal role changed), Schumacher drove, and Brawn led the
+    technical department. Dates are year labels rather than exact employment
+    dates. Schumacher and Brawn's bars use racing seasons.
+  </p>
+  <Citations
+    items={[
+      f.uefaFerguson,
+      f.todtFia,
+      f.todtRecruit,
+      f.brawnStability,
+      f.brawnDeparture,
+      f.ferrariHonours,
+    ]}
+  />
+</figure>

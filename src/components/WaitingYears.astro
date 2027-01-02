@@ -1,0 +1,90 @@
+---
+import {
+  featureSources as f,
+  waitPeriods,
+  waitingYears,
+} from "../content/feature.ts";
+import Citations from "./Citations.astro";
+const maximum = Math.max(...waitPeriods.map(waitingYears));
+const groups = [
+  {
+    title: "The waits that ended",
+    periods: waitPeriods.filter((p) => p.ended),
+  },
+  {
+    title: "The waits still open at the end of 2026",
+    periods: waitPeriods.filter((p) => !p.ended),
+  },
+];
+---
+
+<figure
+  class="spread feature-graphic wait-graphic"
+  aria-labelledby="wait-title"
+>
+  <figcaption>
+    <p class="eyebrow">The time between championships</p>
+    <h3 id="wait-title">Long enough to grow up</h3>
+    <p>
+      Before the golden years, waiting for the next championship was measured in
+      decades. At the end of 2026, each of the new waits had already lasted more
+      than a decade.
+    </p>
+  </figcaption>
+  <div class="wait-groups">
+    {groups.map(({ title, periods }) => (
+      <section class="wait-group" aria-label={title}>
+        <h4>{title}</h4>
+        {periods.map((period) => (
+          <div
+            class:list={[
+              "wait-row",
+              period.sport,
+              { unfinished: !period.ended },
+            ]}
+          >
+            <div class="wait-label">
+              <strong>{period.label}</strong>
+              <span>
+                {period.start}–{period.end}
+              </span>
+            </div>
+            <div class="wait-line">
+              <span class="wait-track" aria-hidden="true">
+                <span
+                  style={`--length: ${(waitingYears(period) / maximum) * 100}%`}
+                ></span>
+              </span>
+              <strong class="wait-number">
+                {waitingYears(period)} <small>years</small>
+              </strong>
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+  <p class="graphic-note">
+    Length is the difference between championship year labels, or between the
+    last title and the fixed 2026 checkpoint. An ended wait includes the winning
+    year at its endpoint; an open wait stops at the checkpoint. The two F1
+    awards are tracked separately. This is not a live season tracker, and cup
+    wins and individual race wins do not reset these bars.
+  </p>
+  <Citations
+    items={[
+      f.unitedTitles,
+      f.ferrariHonours,
+      f.fiaHistory,
+      f.pl2024,
+      f.pl2025,
+      f.pl2026,
+      f.f1Driver2024,
+      f.f1Team2024,
+      f.f1Driver2025,
+      f.f1Team2025,
+      f.f1Driver2026,
+      f.f1Team2026,
+    ]}
+  />
+</figure>

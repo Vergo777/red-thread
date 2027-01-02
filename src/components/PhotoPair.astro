@@ -1,0 +1,23 @@
+---
+import ArchivePhotograph from "./ArchivePhotograph.astro";
+import type { ArchivePhoto } from "../content/photos.ts";
+
+interface Props {
+  first: ArchivePhoto;
+  second: ArchivePhoto;
+  title: string;
+  id?: string;
+}
+const { first, second, title, id } = Astro.props;
+---
+
+<div
+  class="photo-pair spread"
+  id={id}
+  tabindex={id ? "-1" : undefined}
+  role="group"
+  aria-label={title}
+>
+  <ArchivePhotograph photo={first} contained />
+  <ArchivePhotograph photo={second} contained />
+</div>

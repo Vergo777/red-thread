@@ -1,22 +1,22 @@
 ---
 import ArchivePhotograph from "../components/ArchivePhotograph.astro";
+import PhotoPair from "../components/PhotoPair.astro";
 import BrazilTitles from "../components/BrazilTitles.astro";
 import Citations from "../components/Citations.astro";
 import Era from "../components/Era.astro";
 import SameDay from "../components/SameDay.astro";
-import Sources from "../components/Sources.astro";
+import WaitingYears from "../components/WaitingYears.astro";
+import LeadershipYears from "../components/LeadershipYears.astro";
 import Tapestry from "../components/Tapestry.astro";
+import Sources from "../components/Sources.astro";
 import { mediaBase } from "../content/media.ts";
-import { archivePhotos } from "../content/photos.ts";
+import { archivePhotos as photos } from "../content/photos.ts";
 import { vaultSources as refs } from "../content/vault.ts";
-import { titleRows } from "../data/index.ts";
+import { featureSources as f } from "../content/feature.ts";
 import Publication from "../layouts/Publication.astro";
 
-const year2008 = titleRows.find(({ year }) => year === 2008);
-if (!year2008?.shared)
-  throw new Error("The closing chapter requires the 2008 shared title");
 const description =
-  "An archival history of Manchester United and Scuderia Ferrari, from the rebuilding of Old Trafford and the Scuderia to the Sunday they shared and the last lap that divided a championship.";
+  "From Old Trafford to Monza, the people who learned to love Manchester United and Ferrari, the teams that changed their idea of winning, and the years they spent waiting.";
 ---
 
 <Publication description={description}>
@@ -47,8 +47,8 @@ const description =
         Thread<span>.</span>
       </h1>
       <p class="cover-deck">
-        From the Stretford End to Monza, two histories of what it takes to keep
-        coming back.
+        Two teams, generations of supporters, and the cost of remembering what
+        it was like to win.
       </p>
       <a class="begin" href="#archive">
         Begin the story <span aria-hidden="true">↓</span>
@@ -63,134 +63,179 @@ const description =
     tabindex="-1"
     aria-labelledby="opening-heading"
   >
-    <div class="reading-width narrative">
-      <h2 id="opening-heading">The places we return to</h2>
+    <div class="reading-width narrative" id="ross-brawn" tabindex="-1">
+      <p class="eyebrow">Barcelona · May 2003</p>
+      <h2 id="opening-heading">The news from Manchester</h2>
       <p class="opening-lede">
-        In August 1992, with the old Stretford End coming down, Dave Bagshaw had
-        a thought for the people at the other end of Old Trafford. Manchester
-        United were making room for an all-seater stand after the Taylor Report.
-        While capacity was down, the club had cut the number of tickets
-        available to visiting supporters to 690. Bagshaw, who ran the London
-        branch of United’s supporters’ club, understood the arithmetic. He also
-        knew what an away end did to a Saturday. “Away fans add to the
-        atmosphere,” he told <cite>The Independent</cite>.
+        Ross Brawn had just come away from the Ferrari pit wall at the Spanish
+        Grand Prix when he heard the news from England. Manchester United were
+        4–1 up against Charlton Athletic. The next day Arsenal lost to Leeds,
+        handing United the league championship.
       </p>
       <p>
-        Henry Winter called the Stretford End and Arsenal’s North Bank “the two
-        most famous absentees” of the new season. His report ran in the opening
-        week of the Premier League. It was possible, in that first summer, to
-        wonder whether United were spending the money that might buy them a
-        title on the stand from which supporters would watch them miss out
-        again.
-      </p>
-      <Citations items={[refs.terraces, refs.league1993]} />
-    </div>
-    <ArchivePhotograph photo={archivePhotos.terrace1992} id="stretford-end" />
-    <div class="reading-width narrative after-photo">
-      <p>
-        At Monza, the straight can turn into a stand. In a photograph from
-        September 2011, the cars have gone and the spectators have the track.
-        Across a forest of raised hands is a yellow Ferrari flag. The Scuderia’s
-        best finisher that day was Fernando Alonso, third behind Sebastian
-        Vettel and Jenson Button. The people beneath the podium included
-        supporters whose team had already lost the race.
-      </p>
-      <p>
-        One photograph shows a ground remade to accommodate a crowd. The other
-        shows a crowd temporarily taking possession of the ground. The
-        institutions those people came to see had been rebuilt many times by
-        then. In the years when United and Ferrari kept winning, it was easy to
-        forget how often someone had to decide what could be kept and what had
-        to change.
-      </p>
-      <Citations items={[refs.monza2011]} />
-    </div>
-    <ArchivePhotograph photo={archivePhotos.monza} id="monza" />
-  </section>
-
-  <Era id="prologue" date="1878–1958" title="A ground and a garage">
-    <div class="reading-width narrative">
-      <p>
-        When Liverpool visited Old Trafford for its first match in February
-        1910, the new ground was about to test two kinds of ambition. United had
-        been champions two years earlier and FA Cup winners a year earlier. Here
-        was a home built on the scale of those achievements. United went 2–0 up
-        and lost 4–3. The ground would have to earn its associations over the
-        course of other Saturdays.
-      </p>
-      <p>
-        Archibald Leitch designed the ground. John Henry Davies, the Manchester
-        brewer whose investment had helped rescue the struggling club in 1902,
-        backed the move. The team he had taken on began in 1878 in the carriage
-        and wagon department of the Lancashire and Yorkshire Railway at Newton
-        Heath. By the time the club left its old ground at Bank Street, the
-        railway initials were gone and both a new name and a First Division
-        title had come to Manchester.
-      </p>
-      <Citations items={[refs.newton, refs.oldTrafford]} />
-      <h3>Modena, 1929</h3>
-      <p>
-        Enzo Ferrari’s first Scuderia had a shop in Modena and raced other
-        people’s cars. His fellow founders included the brothers Augusto and
-        Alfredo Caniato. The Alfa Romeo museum tells the story through the cars
-        the outfit ran for its drivers, among them the 6C 1750 and later the 8C.
-        It was an enterprise for entering and looking after racing machinery.
-        The Ferrari name on a world championship entry lay two decades ahead.
-      </p>
-      <p>
-        The factory moved to Maranello during the war. In 1947 the 125 S, with a
-        Ferrari V12, made its racing debut. The Scuderia first entered a Formula
-        1 World Championship race at Monaco in 1950. The championship then
-        belonged to drivers. The constructors got their own competition in 1958,
-        and Vanwall, a British team, won it while Ferrari’s Mike Hawthorn took
-        the drivers’ title. From the first year of the two awards, a driver and
-        the people who built his car could leave with different answers to the
-        question of who won.
+        The two Ferraris were on the front row in Barcelona, but the season had
+        started badly for Michael Schumacher. He had gone three races without a
+        podium. Brawn, a United supporter, had been watching the English title
+        race with particular interest. When United began to close the gap on
+        Arsenal, he talked about it with Schumacher. In an interview reported by{" "}
+        <cite>Autosport</cite> that June, Brawn described the effect it had on
+        his driver: “It struck a chord with him.”
       </p>
       <Citations
-        items={[
-          refs.modena,
-          refs.alfa,
-          refs.formulaOneDebut,
-          refs.firstConstructors,
-        ]}
+        items={[refs.fandom, refs.brawn, refs.league2003, refs.f12003]}
       />
     </div>
+
+    <aside class="archive-note spread portrait-note" aria-label="Ross Brawn">
+      <ArchivePhotograph photo={photos.brawn} />
+      <div>
+        <p class="eyebrow">A supporter inside Ferrari</p>
+        <h3>Ross Brawn</h3>
+        <p>
+          Ferrari's technical director during the Schumacher championships was a
+          United supporter. In 2003 his team took encouragement from a football
+          club on the other side of Europe.
+        </p>
+      </div>
+    </aside>
+
+    <div class="reading-width narrative">
+      <p>
+        Schumacher won the Spanish Grand Prix and, five months later, the world
+        championship. Nothing in the result can tell us how much a conversation
+        about football contributed. What Brawn's recollection does reveal is
+        that one sporting institution had become a way of thinking about
+        another. Ferrari's engineer could recognise the predicament of his team
+        in a club he followed on Saturdays.
+      </p>
+      <p>
+        United and Ferrari have little in common on paper. One plays a game
+        invented for a ball and two goals; the other builds racing cars. Yet
+        both acquired an unusually durable claim on the people who watch them.
+        Each has lived through years when its supporters could reasonably expect
+        a championship and years when the memory of those championships seemed
+        to make the next one harder to reach.
+      </p>
+      <p>
+        To understand what Brawn saw in United, it helps to go back before the
+        trophies, to the people who were already there when neither team could
+        guarantee them anything.
+      </p>
+      <Citations items={[refs.standings2003, refs.brawn]} />
+    </div>
+  </section>
+
+  <Era id="prologue" date="I · Belonging" title="The places we learn to love">
+    <div class="reading-width narrative">
+      <p>
+        At thirteen or fourteen, Duncan Quinton and his friends would travel
+        from Shropshire to Telford and get the supporters' coach to Old
+        Trafford. In a recollection published by <cite>Lower Block</cite> in
+        2025, he remembered paying three pounds for the coach and three more to
+        stand on the old Stretford End. It was a 180-mile round trip. He had
+        discovered United through his friends rather than his family.
+      </p>
+      <p>
+        Quinton's favourite years as a United supporter ran from 1989 to 1993.
+        For much of that period the club had still not won the league since
+        1967. His memory is worth setting beside the club's trophy cabinet: the
+        football was only part of what made those journeys worth repeating.
+      </p>
+      <Citations items={[f.quinton, f.unitedTitles]} />
+    </div>
+    <PhotoPair
+      first={photos.terrace1992}
+      second={photos.monza1996}
+      id="stretford-end"
+      title="Places to stand"
+    />
+
+    <div class="reading-width narrative after-photo">
+      <p>
+        Marco Ragni was ten when his uncle took him to Imola in 1994. He
+        remembered the noise of the cars and the Ferrari supporters. It was the
+        weekend on which Ayrton Senna and Roland Ratzenberger died; the sport he
+        discovered that weekend had exposed him to both excitement and grief. By
+        2014, when he spoke to
+        <cite>F1Destinations</cite>, Ragni had attended 51 Grands Prix and
+        wanted to visit every race on the calendar.
+      </p>
+      <p>
+        Quinton had found his club through school friends and a coach from
+        Telford; Ragni through an uncle and an Italian racing circuit. Neither
+        story begins with a championship. Both describe discovering a place in
+        which the people around them cared about the same thing.
+      </p>
+      <p>
+        Ragni said much of his spare money went on travelling to races. He
+        usually drove to European circuits and camped nearby for several days to
+        make the trips affordable. He had a favourite vantage point at Monza's
+        Ascari chicane. Quinton could remember where the branch's older lads
+        stood in relation to the away end. Both men had come to know the places
+        in their sports by returning to them over and over.
+      </p>
+      <Citations items={[f.ragni, f.quinton]} />
+      <p>
+        Old Trafford and Maranello came from different kinds of work. United
+        began in 1878 as Newton Heath, a team associated with a railway works.
+        Enzo Ferrari's Scuderia began in Modena in 1929, preparing and entering
+        Alfa Romeos for racing. The team moved to Maranello during the war. Its
+        first car carrying the Ferrari name raced in 1947. For United, the home
+        ground became the place supporters could go to watch their team every
+        other week. Ferrari's factory became an address that mattered to people
+        who might never see the technicians inside it.
+      </p>
+      <Citations
+        items={[refs.newton, refs.modena, refs.alfa, refs.formulaOneDebut]}
+      />
+    </div>
+    <PhotoPair
+      first={photos.terrace}
+      second={photos.maranello}
+      title="Two addresses"
+    />
+
+    <div class="reading-width narrative after-photo">
+      <p>
+        Those places would change. The original Stretford End was demolished in
+        1992 as the ground became all-seater. The new stand retained the name of
+        the terrace Quinton had known. At Monza, supporters still enter the
+        circuit after the race to gather beneath the podium. In September 2011,
+        they did so for Fernando Alonso even though he had finished third. A
+        losing team could still be the reason for the gathering.
+      </p>
+      <Citations items={[refs.terraces, refs.monza2011, f.monzaCulture]} />
+    </div>
+    <ArchivePhotograph photo={photos.monza} id="monza" />
   </Era>
 
   <Era
     id="rebuilding"
-    date="1958–1976"
-    title="What it takes to return"
+    date="II · Memory"
+    title="What a shirt carries"
     tone="memorial"
   >
     <div class="reading-width narrative">
       <p>
-        On 19 February 1958, the programme for the FA Cup game against Sheffield
-        Wednesday went on sale with the spaces for United’s team left blank. In
-        the club’s surviving copy the visitors’ names are printed in full.
-        United’s supporters could fill in the other side when they learned who
-        would play.
+        The programme for United's FA Cup tie against Sheffield Wednesday on 19
+        February 1958 was printed with blank spaces where the home players'
+        names should have been. Thirteen days earlier the team's aircraft had
+        crashed in Munich. Jimmy Murphy, who had been away on duties with Wales,
+        was trying to assemble a side while Matt Busby was still in hospital.
+        The supporters who bought a programme could write the names in
+        themselves.
       </p>
       <p>
-        Thirteen days earlier, on the way home from a European Cup tie in
-        Belgrade, the plane carrying United’s party crashed after stopping to
-        refuel at Munich. Twenty-three people died, including eight players,
-        three members of the club’s staff and eight journalists. The{" "}
-        <cite>Manchester Guardian</cite> initially reported seven players dead.
-        In the reporting the paper later printed from its own archive,
-        goalkeeper Harry Gregg said that before the crash “everyone sensed it
-        was going to happen.” Duncan Edwards died of his injuries two weeks
-        after the crash.
+        They saw United win 3–0. Ten years later, Busby, Bobby Charlton and
+        others who had survived Munich were at Wembley as United won the
+        European Cup. The victory became inseparable from the people who were
+        missing. When supporters again took their places for a European Cup
+        final in Rome in 2009, a vast mosaic in their end displayed Matt Busby's
+        face.
       </p>
-      <p>
-        Matt Busby was in hospital. Jimmy Murphy, who had missed the trip
-        because of his duties with Wales, assembled the team that faced
-        Wednesday. United won 3–0. The blank column in the programme tells a
-        reader more about the work Murphy had to do that week than the score
-        does.
-      </p>
-      <Citations items={[refs.programme, refs.munichPress, refs.munich]} />
+      <Citations
+        items={[refs.programme, refs.munich, refs.wembley, f.uefaFerguson]}
+      />
     </div>
     <aside
       class="archive-note spread"
@@ -198,75 +243,46 @@ const description =
       tabindex="-1"
       aria-labelledby="clock-heading"
     >
-      <ArchivePhotograph photo={archivePhotos.clock} />
+      <ArchivePhotograph photo={photos.clock} />
       <div>
         <h3 id="clock-heading">A clock for remembrance</h3>
         <p>
-          The clock unveiled at Old Trafford in 1960 carries the date and the
-          city. It kept the memory of the people in the aircraft at the ground
-          where the team had played.
+          The memorial at Old Trafford carries the date of the disaster. A
+          supporter who was not born in 1958 can walk past it on the way to a
+          match.
         </p>
         <Citations items={[refs.munich, refs.clock]} />
       </div>
     </aside>
-    <div class="reading-width narrative">
-      <h3>A shot at Wembley</h3>
+    <ArchivePhotograph photo={photos.mosaic} />
+
+    <div class="reading-width narrative after-photo">
       <p>
-        At Wembley ten years later, another goalkeeper had to keep United in a
-        game. Bobby Charlton had scored against Benfica and Jaime Graça had
-        equalised. Late in normal time Eusébio was through, with Alex Stepney
-        between him and the goal. “The Wembley turf in those days was slow,
-        lush,” Stepney recalled in <cite>The Guardian</cite> in 2014. He thought
-        he might get to the ball first. It slowed enough for Eusébio to reach
-        it, but gave Stepney time to keep his feet and catch the shot. He threw
-        the ball out to Tony Dunne to try to start a counterattack. Watching it
-        back on television, he saw that Eusébio had stopped to applaud him. UEFA
-        gave Eusébio his own chance to tell the story in 2005. From the
-        forward’s end it was the chance that might have settled the European
-        Cup.
+        Racing has its own difficult relationship with memory and danger. Six
+        weeks after suffering terrible burns at the Nürburgring in 1976, Niki
+        Lauda returned to drive at Monza. Denis Jenkinson, reporting for{" "}
+        <cite>Motor Sport</cite>, described the applause that greeted him in
+        practice. Lauda finished fourth. At the final race in Japan he withdrew
+        in dangerous rain and James Hunt took the drivers' title by one point.
       </p>
       <p>
-        In extra time George Best went around the keeper, Brian Kidd scored on
-        his nineteenth birthday and Charlton scored again. United’s 4–1 victory
-        is an emphatic number to put on a memorial timeline. Watch the last
-        minutes of normal time and it becomes possible to see the interval
-        between an ordinary loss and the result that came to be seen as the
-        fulfilment of Busby’s work.
+        The return at Monza and the decision at Fuji are part of the same story.
+        Lauda owed Ferrari his skill and his work; his life was his own. The
+        loss of a championship does not diminish the significance of the choices
+        he made. Munich and Lauda's accident were very different events, but
+        each helps explain how the histories of a club and a racing team exceed
+        the results of any season.
       </p>
-      <Citations items={[refs.wembley, refs.stepney, refs.eusebio]} />
-      <h3>Two decisions in the rain</h3>
+      <Citations items={[refs.monza1976, refs.fuji, refs.drivers1976]} />
+    </div>
+    <ArchivePhotograph photo={photos.lauda} />
+    <div class="reading-width narrative after-photo">
       <p>
-        On 12 September 1976 at Monza, Niki Lauda raced a Ferrari again. Six
-        weeks had passed since his fire at the Nürburgring. When he appeared in
-        Friday practice, “everyone cheered and clapped to welcome him back,”
-        Denis Jenkinson reported in <cite>Motor Sport</cite>. Lauda started from
-        the third row, the quickest of three Ferraris in qualifying. He finished
-        fourth. Clay Regazzoni, second behind Ronnie Peterson, supplied
-        Ferrari’s six constructors’ points. In 1976 only a team’s best-placed
-        car could score for the constructor. Lauda’s fourth mattered in the
-        drivers’ standings.
+        By the time Quinton was standing on the old terrace and Ragni was
+        visiting circuits, both teams had acquired histories much longer than
+        either boy's own experience. The next championships would colour how a
+        whole generation remembered those histories.
       </p>
-      <p>
-        At Fuji, for the last race of the year, the standing water and spray
-        made Lauda reach the opposite decision. Drivers had voted against racing
-        in the conditions, according to <cite>Motor Sport</cite>’s race report.
-        The organisers went ahead. Lauda pulled in after two laps. James Hunt
-        stayed out, then lost the lead and suffered a deflating front tyre. The
-        McLaren crew struggled to get the jack underneath that corner until a
-        mechanic lifted the suspension. Hunt left in fifth, passed Regazzoni and
-        Alan Jones and finished third. That gave him 69 points to Lauda’s 68.
-        Regazzoni scored Ferrari’s two points at Fuji and the team finished nine
-        ahead of McLaren in the constructors’ standings.
-      </p>
-      <Citations
-        items={[
-          refs.monza1976,
-          refs.fuji,
-          refs.drivers1976,
-          refs.constructors1976,
-          refs.ferrari1976,
-        ]}
-      />
       <a class="text-link" id="open-1999" href="#shared-date">
         Continue to 16 May 1999 <span aria-hidden="true">↓</span>
       </a>
@@ -275,285 +291,374 @@ const description =
 
   <SameDay>
     <div class="reading-width narrative">
-      <h3>Old Trafford</h3>
       <p>
-        The man Ferguson sent on at half-time had already had one afternoon like
-        this. In 1995 Andy Cole had chances at West Ham and United drew 1–1.
-        Blackburn lost at Liverpool and still finished a point ahead. On the
-        last day of the 1998/99 league season, Ferguson started Teddy Sheringham
-        alongside Dwight Yorke. Cole watched Les Ferdinand give Tottenham the
-        lead and David Beckham equalise before the break.
+        The United supporters who watched the Stretford End come down had been
+        waiting for a league title for a quarter of a century. They got one the
+        following spring. Four more arrived before the decade was over. By May
+        1999 the team was trying to win three different competitions in the
+        space of eleven days.
       </p>
       <p>
-        Glenn Moore timed what happened next for <cite>The Independent</cite>. A
-        minute and 47 seconds after coming on, Cole ran onto Gary Neville’s pass
-        and lifted it over Ian Walker. There was still almost an entire half to
-        play and the lead was a single goal. Arsenal beat Aston Villa at
-        Highbury. United had the three points they needed. As Peter Schmeichel
-        made his farewell to Old Trafford, Moore recorded the people calling
-        from the stands: “Don’t go.”
-      </p>
-      <p>
-        Back in 1992, United had lost their first two league matches while the
-        Stretford End was being rebuilt. They won that season’s title, their
-        first in 26 years. By May 1999 Schmeichel had won five. The achievement
-        that seemed most precarious to the people who watched it live was soon
-        absorbed into a bigger story. Barcelona was ten days away.
+        Tottenham went ahead at Old Trafford on the final day of the league
+        season. David Beckham equalised and Alex Ferguson replaced Teddy
+        Sheringham with Andy Cole at half-time. Cole scored almost immediately.
+        The lead was enough to give United the championship. The outgoing
+        goalkeeper Peter Schmeichel was urged to stay by the home crowd; the
+        reporter Glenn Moore recorded the calls from the stands. There was still
+        an FA Cup and a European Cup to play for.
       </p>
       <Citations
         items={[
-          refs.league1993,
-          refs.cole,
+          f.unitedTitles,
           refs.oldTraffordReport,
+          refs.cole,
           refs.barcelona,
         ]}
       />
     </div>
-    <ArchivePhotograph photo={archivePhotos.title} />
+    <PhotoPair
+      first={photos.title}
+      second={photos.f399}
+      title="A league won; a season in progress"
+    />
     <div class="reading-width narrative after-photo">
-      <h3>Sainte Dévote</h3>
       <p>
-        In Monaco, Mika Häkkinen had beaten Michael Schumacher to pole by 0.064
-        seconds. He lost the advantage between the lights and the first corner.
-        “I saw that Mika had too much wheelspin,” Schumacher said at the press
-        conference. He was already alongside. With the McLaren behind him, he
-        had the clear road to make a gap before his stop. That clean air was the
-        practical reward for getting through Sainte Dévote first.
+        That same Sunday in Monaco, Michael Schumacher got ahead of Mika
+        Häkkinen at the start and the two Ferraris finished first and second. It
+        was a triumph for the team, but Monaco was only the fourth race of the
+        year. Ferrari's supporters had not seen a drivers' champion since Jody
+        Scheckter in 1979.
       </p>
       <p>
-        Eddie Irvine started third. Häkkinen went down an escape road at
-        Mirabeau and Irvine took second. Schumacher won by more than half a
-        minute from his teammate. Both Ferrari drivers scored, and Ferrari
-        earned the maximum 16 constructors’ points available at one race under
-        the system then in use. It was round four of sixteen. The Premier
-        League’s decisive day was the start of a summer that would turn the
-        Ferrari season inside out.
+        This is an instructive difference between the two victories. United's
+        supporters could celebrate a league championship that evening. The
+        Ferraris leaving Monaco had brought home points toward two championships
+        whose outcomes remained open. A football score and a race victory can
+        look almost identical in a newspaper's sports pages. For a supporter,
+        the remaining uncertainty makes them very different experiences.
       </p>
       <Citations
-        items={[refs.monacoQualifying, refs.monacoPits, refs.monacoPress]}
+        items={[refs.monacoPress, refs.constructors1999, refs.drivers1999]}
       />
     </div>
   </SameDay>
 
-  <Era id="suzuka" date="1999–2001" title="The work of a second car">
+  <Era
+    id="suzuka"
+    date="III · Expectation"
+    title="The years that changed everything"
+  >
     <div class="reading-width narrative">
       <p>
-        In July, Schumacher broke his leg at Silverstone and Ferrari called up
-        Mika Salo. Two races later, at Hockenheim, Salo was leading. The
-        teammate behind him was now the Scuderia’s best hope of winning the
-        drivers’ championship. He let Irvine through. Salo later told Formula 1
-        that the team’s decision was something he understood in advance. The win
-        he gave up was the closest he came to one in a Grand Prix.
+        On 8 October 2000 residents of Maranello gathered to watch a race being
+        held almost 10,000 kilometres away in Japan. Schumacher was chasing
+        Häkkinen again. The McLaren stopped first for fuel and tyres, leaving
+        Schumacher a few laps in the clear before his own stop. He rejoined
+        ahead and stayed there. Ferrari finally had the world drivers' champion
+        it had spent 21 years trying to find.
       </p>
       <p>
-        Ferrari could have scored the same 16 team points with the cars in
-        either order. For Irvine, first instead of second meant four extra
-        points. He arrived at the last race in Japan four points ahead of
-        Häkkinen. This time it was Häkkinen who got away best, from second on
-        the grid, as Schumacher had at Monaco. Häkkinen won. Schumacher and
-        Irvine took second and third, and Ferrari finished the year 128–124
-        ahead of McLaren. In the other standings, Häkkinen beat Irvine 76–74.
-        The third place that helped Ferrari secure the team title left Irvine
-        two points short as a driver.
+        In Italy the celebrations resembled those after a national football
+        victory. Reuters reported processions of cars and the ringing of church
+        bells. At Maranello, the mayor Giancarlo Bertachini told{" "}
+        <cite>The Independent</cite>
+        that Ferrari was “a family affair”. Maranello also drew other supporters
+        who had travelled there to watch the race together.
       </p>
       <Citations
         items={[
-          refs.oral1999,
-          refs.salo,
-          refs.suzuka1999,
-          refs.drivers1999,
-          refs.constructors1999,
+          refs.suzuka2000,
+          refs.schumacher2000,
+          f.reuters2000,
+          f.maranello2000,
+          f.mayor2000,
         ]}
       />
-      <h3>One more stint at Suzuka</h3>
-      <p>
-        Schumacher and Häkkinen returned to the front row in Japan in October
-        2000. Häkkinen again got away in front. When the McLaren made its second
-        stop, Schumacher had three laps in which to make the race his. The track
-        was damp in places. He came out ahead after his stop, with the position
-        that would give Ferrari its first drivers’ champion since Jody Scheckter
-        in 1979.
-      </p>
-      <p>
-        In a later account for <cite>Autosport</cite>, Schumacher picked this as
-        the race of his life. Irvine had left for Jaguar by then. Rubens
-        Barrichello was in the second Ferrari and won his first Grand Prix that
-        summer in Germany, the race Salo had let go a year earlier. The team
-        that could ask a substitute to surrender the lead in 1999 could also win
-        with a different driver in the second car in 2000. Schumacher’s
-        breakthrough had taken five seasons at Ferrari. By then the organisation
-        around him had won a championship in a season when he missed six races
-        through injury.
-      </p>
-      <Citations
-        items={[refs.suzuka2000, refs.schumacher2000, refs.results2000]}
-      />
     </div>
-  </Era>
-
-  <Era id="year-2004" date="2001–2004" title="News travels to the pit wall">
-    <div class="reading-width narrative" id="ross-brawn" tabindex="-1">
-      <p>
-        In May 2001 Vodafone announced it would sponsor Ferrari from the
-        following season. It was already on United’s shirts.{" "}
-        <cite>Autosport</cite> reported the pairing at the time. Before a
-        Ferrari had turned a wheel with the new sponsor, the two teams were
-        being sold together to the readers of a motor-racing magazine. A more
-        personal link surfaced two years later at the Spanish Grand Prix.
-      </p>
-      <Citations items={[refs.vodafone, refs.sponsorPress]} />
-      <p>
-        Ross Brawn had just come away from the pit wall at Barcelona. Michael
-        Schumacher and Rubens Barrichello had taken the front row in the new
-        Ferrari. The first news that reached the technical director, Maurice
-        Hamilton reported in <cite>The Guardian</cite>, was that United were 4–1
-        up. They were playing Charlton Athletic. United won by that score. The
-        following day Arsenal lost to Leeds and United were champions.
-      </p>
-      <p>
-        The league had looked different three weeks earlier at Highbury. Arsenal
-        turned a one-goal deficit into a 2–1 lead, then Ryan Giggs headed United
-        level. They left London with a point. In June <cite>Autosport</cite>{" "}
-        relayed what Brawn had told the <cite>Daily Mirror</cite> about talking
-        to Schumacher as United reeled Arsenal in. “It struck a chord with him,”
-        Brawn said. Ferrari had a model in the football team at a moment when
-        its own season had got off to a difficult start. Schumacher had missed
-        the podium at the first three Grands Prix.
-      </p>
-      <Citations
-        items={[
-          refs.fandom,
-          refs.highbury,
-          refs.league2003,
-          refs.brawn,
-          refs.f12003,
-        ]}
-      />
-      <p>
-        Schumacher won the drivers’ title by two points from Kimi Räikkönen.
-        Ferrari won the constructors’ title with 158 points. The next team was
-        Williams, on 144. Räikkönen had been Schumacher’s closest rival, but
-        McLaren finished third in the teams’ standings.
-      </p>
-      <Citations items={[refs.standings2003, refs.constructors2003]} />
-      <p>
-        Watch the two teams in 2004 and the limits of the comparison become
-        clear. United took the FA Cup, beating Millwall, while Arsenal completed
-        the league season without a defeat. Ferrari outscored BAR Honda 262–119
-        for the constructors’ championship. For one year a Ferrari engineer
-        could see his team’s predicament reflected in a club he followed. A year
-        later the two competitions offered entirely different measures of a good
-        season.
-      </p>
-      <Citations
-        items={[refs.league2004, refs.cup2004, refs.constructors2004]}
-      />
-      <a class="text-link" href="#evidence-2004">
-        Compare the 2004 titles <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-  </Era>
-
-  <Era id="year-2008" date="2008" title="The finish came twice" tone="closing">
-    <div class="reading-width narrative">
-      <p>
-        By the time Felipe Massa reached the chequered flag at Interlagos, the
-        victory in front of his home crowd was his. Lewis Hamilton was still on
-        his last lap. Sebastian Vettel had got past him in the late rain, and
-        sixth place would leave Hamilton level with Massa on points. Massa had
-        more wins. The Ferrari driver had done everything he could do before
-        Hamilton came around the final corners.
-      </p>
-      <p>
-        Toyota had left both cars on dry tyres, gambling that they could stay
-        out long enough to finish. Timo Glock was ahead of Hamilton and Vettel
-        as the track got wetter. Both passed him on the last lap. Hamilton came
-        through in fifth. “The race finishes with the chequered flag,” Massa
-        said in the televised press conference. On this afternoon the winner had
-        crossed it nearly 39 seconds before Hamilton’s finish fixed the title.
-      </p>
-      <Citations items={[refs.brazil2008, refs.glock, refs.brazilPress]} />
-    </div>
-    <ArchivePhotograph photo={archivePhotos.massa} />
+    <WaitingYears />
     <div class="reading-width narrative after-photo">
       <p>
-        “When the title was in Felipe’s hands the press room went wild,” Rafael
-        Lopes, a journalist with Brazil’s Globo network, told{" "}
-        <cite>The Guardian</cite>. In the same dispatch from São Paulo, Tom
-        Phillips reported that <cite>Folha de S.Paulo</cite> called Hamilton’s
-        victory “a title in 700 metres.” At the circuit, Massa and Kimi
-        Räikkönen had placed both Ferraris on the podium. Their points added up
-        to a commanding team result even as Hamilton crossed the line with the
-        exact number he needed.
+        United's 1993 title had come after an even longer gap. In both cases the
+        wait outlasted an ordinary childhood. The people old enough to remember
+        United's 1967 league title or Ferrari's 1979 drivers' championship
+        watched the next generation experience the same thing for the first
+        time.
+      </p>
+      <p>
+        Tom Arnold, a Ferrari supporter from Poole, remembered the start of his
+        allegiance differently from Ragni. In a 2019 interview with the Italian
+        publication <cite>RMC Motori</cite>, he described watching Ferraris
+        emerge from the Monaco tunnel on television and being struck by the
+        sparks and the V12 engine note. His father and grandfather had followed
+        Formula 1, but Arnold chose the Italian team himself. Watching it
+        gradually overtake Williams and McLaren in the 1990s was part of the
+        attraction: he had fallen for Ferrari before it was dominant.
+      </p>
+      <Citations items={[f.tomArnold]} />
+      <p>
+        After that first breakthrough, the relationship with winning changed
+        remarkably quickly. Across the twelve seasons ending between 1993 and
+        2004, United won eight league titles. Schumacher won five drivers'
+        championships in succession from 2000 to 2004. There is a particular
+        danger in growing up during such a period: what once seemed almost
+        impossible can start to feel like the minimum a team should achieve.
+      </p>
+      <Citations items={[f.unitedTitles, f.ferrariHonours]} />
+    </div>
+    <PhotoPair
+      first={photos.ferguson}
+      second={photos.schumacher}
+      title="The faces of the winning years"
+    />
+    <div class="reading-width narrative after-photo">
+      <h3 id="year-2004">The people behind the champions</h3>
+      <p>
+        In 1999 Mika Salo filled in for Schumacher after the German broke his
+        leg. At Hockenheim Salo was leading, with Eddie Irvine behind. He let
+        Irvine pass to help his teammate's championship chances. In a
+        retrospective interview for Formula 1, Salo recalled that he knew the
+        bargain he had made with Ferrari. He never won a Grand Prix. Ferrari
+        took its first constructors' title since 1983 that season, even though
+        Irvine lost the drivers' championship.
+      </p>
+      <p>
+        The 2000 championship was the visible reward for an organisation that
+        had been assembled over several years. Jean Todt understood that hiring
+        the world's best driver would count for little if the car was not good
+        enough. He recruited Brawn and designer Rory Byrne, both of whom had
+        worked with Schumacher at Benetton. Ferguson had taken over at United in
+        1986, more than six years before his first league title. Time had been
+        needed in both cases.
       </p>
       <Citations
         items={[
+          refs.salo,
+          refs.drivers1999,
+          refs.constructors1999,
+          f.todt,
+          f.todtRecruit,
+          f.uefaFerguson,
+        ]}
+      />
+    </div>
+    <LeadershipYears />
+    <div class="reading-width narrative after-photo">
+      <p>
+        Brawn's 2003 conversation with Schumacher took place at the height of
+        this experiment in building teams. United came back against Arsenal that
+        year; Ferrari won both Formula 1 championships despite its poor start. A
+        year later the comparison looked rather different. Arsenal went unbeaten
+        in the league. United won the FA Cup; Ferrari took its sixth successive
+        constructors' title. Neither club could borrow the other's results.
+      </p>
+      <Citations
+        items={[
+          refs.league2003,
+          refs.brawn,
+          refs.standings2003,
+          refs.constructors2003,
+          refs.league2004,
+          refs.cup2004,
+          refs.constructors2004,
+        ]}
+      />
+    </div>
+  </Era>
+
+  <Era
+    id="year-2008"
+    date="IV · The cost of expectation"
+    title="When the past becomes a burden"
+    tone="closing"
+  >
+    <div class="reading-width narrative">
+      <p>
+        Long before Ferguson's retirement, some United supporters were
+        questioning what they were being asked to support. Malcolm Glazer's
+        takeover in 2005 prompted a group of fans to establish FC United of
+        Manchester. Their objections involved the new ownership, the price of
+        watching football and the changes they had seen in matchgoing culture.
+        They began again in the tenth tier of English football.
+      </p>
+      <p>
+        John Bradley had been a lifelong United fan and a season-ticket holder.
+        He surrendered his seat at Old Trafford and became a volunteer at FC
+        United. In the club's tribute after his death, he was remembered as the
+        person who welcomed other supporters at the membership stall.
+      </p>
+      <p>
+        Quinton did not take the same path. But his recollections suggest why
+        the argument over the club's direction found fertile ground. His
+        favourite Old Trafford match was a League Cup semi-final against
+        Middlesbrough in 1992, when the standing terrace shook with the home
+        crowd's singing. He later talked about the ground's commercial
+        transformation with considerable regret. For Quinton, watching United
+        become more successful had been accompanied by the loss of some of the
+        things he liked most about watching them.
+      </p>
+      <Citations items={[f.quinton]} />
+      <p>
+        United were still winning under Ferguson when Bradley walked away. His
+        choice makes it difficult to equate loyalty with a willingness to accept
+        whatever an owner does. For him, the things he wanted to keep about
+        being a supporter were important enough to begin again somewhere else.
+      </p>
+      <p>
+        An alternative football club can begin in a local league, whereas
+        entering a new Formula 1 constructor would require building an entirely
+        different sporting organisation. Arnold had chosen an Italian
+        manufacturer over British racing teams; the identity of the marque was
+        part of what he loved.
+      </p>
+      <Citations items={[f.fcHistory, f.fcBradley, f.fcTwenty]} />
+    </div>
+    <PhotoPair
+      first={photos.fcSpade}
+      second={photos.fcGround}
+      title="Starting again in Manchester"
+    />
+
+    <div class="reading-width narrative after-photo">
+      <h3>The finish came twice</h3>
+      <p>
+        On 2 November 2008 Felipe Massa won his home Grand Prix in São Paulo.
+        Lewis Hamilton had not yet finished. With Massa first, sixth place for
+        Hamilton would leave them tied on points and Massa ahead on race wins.
+        In the rain on the final lap, Hamilton passed Timo Glock, whose Toyota
+        was still on dry-weather tyres, to finish fifth. For those who had
+        watched Massa take the flag, the distinction between winning the race
+        and winning the championship took seconds to become painfully clear.
+      </p>
+      <p>
+        Brazilian journalist Rafael Lopes described the press room's excitement
+        when Massa crossed the line. Ferrari finished the season as
+        constructors' champions, thanks to the results of Massa and Kimi
+        Räikkönen. United had won the English league and European Cup earlier
+        that year. By one measure it was another shared year of success, but
+        nothing about the constructors' trophy could give Massa back the
+        drivers' championship.
+      </p>
+      <Citations
+        items={[
+          refs.brazilPress,
+          refs.glock,
           refs.saoPaulo,
-          refs.brazil2008,
           refs.drivers2008,
           refs.constructors2008,
         ]}
       />
     </div>
+    <ArchivePhotograph photo={photos.massa} />
     <BrazilTitles />
-    <div class="reading-width narrative after-photo">
+
+    <div class="reading-width narrative">
       <p>
-        Manchester United had finished their league season in May as champions.
-        In the year lookup below, the two team championships share a row.
-        Massa’s result is the sort of thing a row can conceal. A race win, a
-        drivers’ title and a constructors’ title were all available at
-        Interlagos. The people in Ferrari red went home with two of them.
+        Five years later, Robin van Persie's volley against Aston Villa was part
+        of the hat-trick that secured United's twentieth league title. Ferguson
+        retired that spring. The club had to replace someone whose first league
+        title had arrived long before many of its supporters could remember
+        watching football.
+      </p>
+      <p>
+        Ferrari had undergone a different change. Schumacher left his race seat
+        after 2006, as did Brawn his technical role; Todt subsequently left his
+        team leadership role. Ferrari could still win, and did so with Räikkönen
+        in 2007 and with the constructors' championship in 2008. Those successes
+        are an important corrective to the idea that everything ended when
+        Schumacher stopped racing in red.
+      </p>
+      <p>
+        A supporter who came of age during either golden era had inherited some
+        formidable expectations. New drivers, players and leaders were judged
+        against people whose achievements had been accumulated over years. They
+        could inherit the colours and the facilities without inheriting the time
+        it had taken to build the winning teams.
       </p>
       <Citations
         items={[
-          {
-            label: "Premier League · 2007/08 title",
-            url: year2008.footballEvidence[0].url,
-          },
-          refs.constructors2008,
+          refs.villa2013,
+          f.uefaFerguson,
+          f.ferrariHonours,
+          f.todtFia,
+          f.brawnDeparture,
         ]}
       />
     </div>
   </Era>
 
-  <Era id="return" date="2013–2019" title="How long a place can wait">
+  <Era id="return" date="V · Returning" title="The people beneath the podium">
     <div class="reading-width narrative">
       <p>
-        United’s twentieth league title arrived before half-time against Aston
-        Villa in April 2013, in the sense that Robin van Persie had already
-        scored the three goals that would settle it. His second was a volley
-        from a pass Wayne Rooney sent over the Villa defence. It was Ferguson’s
-        last championship. In
-        <cite>The Guardian</cite> the next day, the report of what he thought of
-        the volley ran under the phrase “goal of the century.” A decision to
-        sign a striker from Arsenal had bought immediate assurance. A departure
-        at the end of the season presented the club with a much longer problem.
+        Charles Leclerc was looking for his mother. He had just won the 2019
+        Italian Grand Prix, Ferrari's first victory at Monza in nine years, and
+        the spectators had poured onto the straight. In an interview with
+        Formula 1 three years later, he recalled trying to spot her in the
+        crowd. He had been unable to get her a paddock pass that weekend, so she
+        had watched from a grandstand.
       </p>
-      <Citations
-        items={[
-          refs.villa2013,
-          {
-            label: "The Guardian · Ferguson on Van Persie’s volley, April 2013",
-            url: "https://www.theguardian.com/football/2013/apr/23/alex-ferguson-robin-van-persie-goal",
-          },
-        ]}
-      />
+      <p>
+        Ross Brawn, now working for Formula 1, wrote about the gathering. He had
+        stood on the podium at Monza himself in 2003 to collect Ferrari's
+        constructors' trophy. Sixteen years later, he could recognise the crowd
+        beneath Leclerc.
+      </p>
+      <Citations items={[f.leclercMother, f.brawnMonza, refs.monza2019]} />
     </div>
-    <ArchivePhotograph photo={archivePhotos.terrace} />
+    <ArchivePhotograph photo={photos.leclerc} />
     <div class="reading-width narrative after-photo">
       <p>
-        Monza waited nine years for a Ferrari to win there again after Alonso’s
-        victory in 2010. In 2019 Charles Leclerc ran the closing stint on hard
-        tyres, first with Hamilton behind him and then with Valtteri Bottas.
-        Both Mercedes chased on mediums. The crowd that could pour onto the
-        track to see a third-place driver in 2011 now had a winner overhead.
+        In 2024 both teams supplied a version of the moment their fans had been
+        waiting for, though neither won the season's principal team
+        championship. At Wembley two United teenagers, Alejandro Garnacho and
+        Kobbie Mainoo, scored to beat Manchester City in the FA Cup final. At
+        Monza Leclerc held on to win again on a single pit stop, and supporters
+        once more filled the straight. Their celebrations had meaning even
+        without a league or constructors' title to accompany them.
+      </p>
+      <Citations
+        items={[f.fa2024, f.reutersMonza2024, f.pl2024, f.f1Team2024]}
+      />
+      <p>
+        Quinton, the United supporter who had spent six pounds on the coach and
+        the terrace as a teenager, was still going to Old Trafford when he spoke
+        to
+        <cite>Lower Block</cite> in 2025. He contributed to the fanzine{" "}
+        <cite>Red News</cite>
+        and sold copies outside the ground with his son. The ground was no
+        longer the one he had first known. He had found another way of being
+        part of it.
+      </p>
+      <Citations items={[f.quinton]} />
+      <p>
+        In December 2026, the Manchester United Supporters' Trust published a
+        survey of more than 10,700 fans about the prospect of leaving Old
+        Trafford. In June, 47% of respondents had preferred a new stadium; in
+        December, 24% did. Preference for upgrading the existing ground rose
+        from 45% to 63%. These were two polls of participating supporters, not a
+        census or necessarily the same people. Reuters noted that a survey
+        commissioned by United had produced a different picture. The future of
+        the ground where Quinton once stood was still contested.
+      </p>
+      <Citations items={[f.stadium2026, f.stadiumReuters]} />
+    </div>
+    <ArchivePhotograph photo={photos.monza2026} />
+    <div class="reading-width narrative after-photo closing-copy">
+      <p>
+        In Barcelona in 2003, Brawn had turned to a football team for a little
+        reassurance about his racing team. At Monza in 2019, it was the
+        supporters he remembered. The memories that make belonging so rewarding
+        also leave the people in the stands with expectations that no new team
+        can promise to meet.
       </p>
       <p>
-        The ground, the circuit and the people who turn up can keep a history
-        going between titles. What they will be there to see is the part each
-        new team has to make for itself.
+        Quinton was selling a fanzine with his son. When Ragni was asked in 2014
+        to choose the best of the 51 races he had attended, he could not pick
+        just one. He remembered Imola in 1999, the first time he had seen
+        Ferrari win, and his first visit to Monza in 2004. He also picked a race
+        in Hungary because of the racing itself. There were good reasons to
+        return even when the name on the winner's trophy was someone else's.
       </p>
-      <Citations items={[refs.monza2019, refs.tyres2019]} />
+      <Citations items={[f.quinton, f.ragni, f.brawnMonza]} />
     </div>
   </Era>
   <Tapestry />
