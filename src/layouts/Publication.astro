@@ -25,7 +25,9 @@ const { description } = Astro.props;
   <body>
     <Masthead />
     <main id="main" tabindex="-1">
-      <slot />
+      <article aria-labelledby="cover-title">
+        <slot />
+      </article>
     </main>
   </body>
 </html>

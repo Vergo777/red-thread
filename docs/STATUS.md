@@ -1,15 +1,11 @@
 # Project status
 
-**The Phase 1 single-page revision is ready for owner review.**
+**Phase 1 owner review is open for the reported feature.**
 
-The owner requested a continuous, visually more mature article after reviewing the first hybrid implementation. The new page starts with an original full-bleed cover, then moves through a narrow reading column, archive interludes and a full-width 1999 result spread. The chronology, historical exhibits, title comparison and evidence all live in one document. The five prior exhibit links lead to the matching inline locations. [Decision](decisions/0004-single-page-longform.md) · [Desktop and Android captures](phase-1/single-page/REVIEW.md) · [Handover](HANDOVER.md)
+The revision starts from `32f9ff6` on `phase-1/historical-vault`. The single article now follows the Stretford End, the two teams’ foundations and rebuilds, 16 May 1999, Ferrari’s title campaigns, the Brawn connection and Interlagos in 2008. Five full-bleed documentary photographs and the Munich Clock inset load from the static build. The 1999 reconstruction uses separate event sequences. The 2008 graphic explains the two championships using the race classification and period rules. The original year lookup and title table remain after the story. [Decision](decisions/0005-reported-feature-and-photography.md) · [Reporting notes](phase-1/reported-feature/SOURCES.md) · [Photo rights and gaps](phase-1/reported-feature/PHOTOGRAPHY.md) · [Review evidence](phase-1/reported-feature/REVIEW.md)
 
-## Observed checks
+The owner-only Cloud service serves the review at `/dist/` on port 3000. The running preview was checked in Chromium at 1440 × 900 and 390 × 844 for photo decode and crop, keyboard navigation, focus, reduced motion and point totals. Root and `/red-thread` builds passed all seven browser regressions, including the accessible year table, no-JavaScript use and legacy links. Formatting, Astro checks and all six data cases passed.
 
-- Formatting and Astro/TypeScript checks passed. All six fixture cases passed. Both root and `/red-thread` static builds passed seven Chromium regressions, including a check for zero additional document requests during the 1999, 2003 and year-selection path.
-- Reviewed the revised layout and decoded media at 320, 390, 720, 768 and 1440 CSS pixels. Desktop and Android captures cover seven key states. Keyboard, touch, browser Back, reduced motion, JavaScript-disabled navigation and automated axe passed. The 720 CSS pixel viewport at 2× checks reflow at a simulated zoom-equivalent width. Manual browser-toolbar zoom and spoken screen-reader checks remain open.
-- The cover is original generative abstract art, with local desktop and mobile WebPs. Historical plates are labeled illustrations and credit linked documentary candidates. Wikimedia originals remained unavailable at the prior Cloud rights check.
+The main picture gaps are the 1999 Monaco race, Lauda’s 1976 return and Massa’s 2008 podium reaction. Candidate rights and the licence on each installed file are recorded. Spoken screen-reader testing and browser-toolbar zoom remain open. Sol Medium is available as a worker override. The active Cloud root model and effort are not exposed to this session. The work was performed in the active session without delegation.
 
-## Baseline and next gate
-
-Phase 0 remains complete at `af51484`. The three-concept review is at `fca73a0`, based on migration revision `23b28c1`. The first hybrid implementation at `14cc112` remains in history. Phase 1 approval, Phase 2 and publication are separate gates. [Phase 0 data audit](phase-0/DATA-AUDIT.md) · [Prior hybrid review](phase-1/hybrid/REVIEW.md)
+Phase 0 remains complete at `af51484`. Phase 2 and public deployment await separate approval. [Handover](HANDOVER.md) · [Phase 0 data audit](phase-0/DATA-AUDIT.md)

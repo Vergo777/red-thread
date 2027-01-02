@@ -1,0 +1,38 @@
+---
+import { mediaBase } from "../content/media.ts";
+import type { ArchivePhoto } from "../content/photos.ts";
+import PhotoCredit from "./PhotoCredit.astro";
+
+interface Props {
+  photo: ArchivePhoto;
+  id?: string;
+}
+
+const { photo, id } = Astro.props;
+const fullBleed = Boolean(photo.position);
+---
+
+<figure
+  class:list={["archive-photograph", { "photo-interlude": fullBleed }]}
+  id={id}
+  tabindex={id ? "-1" : undefined}
+  style={
+    photo.position && {
+      "--photo-desktop": photo.position.desktop,
+      "--photo-mobile": photo.position.mobile,
+    }
+  }
+>
+  <img
+    src={`${mediaBase}/archive/${photo.file}.webp`}
+    alt={photo.alt}
+    width={photo.width}
+    height={photo.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    {photo.caption}
+    <PhotoCredit photo={photo} />
+  </figcaption>
+</figure>

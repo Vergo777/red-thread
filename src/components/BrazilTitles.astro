@@ -1,0 +1,103 @@
+---
+import { vaultSources as refs } from "../content/vault.ts";
+import Citations from "./Citations.astro";
+
+const competitions = [
+  {
+    title: "Drivers’ championship",
+    context: "Points scored by each driver",
+    entries: [
+      {
+        name: "Lewis Hamilton",
+        before: 94,
+        finish: "5th",
+        points: 4,
+        won: true,
+      },
+      {
+        name: "Felipe Massa",
+        before: 87,
+        finish: "1st",
+        points: 10,
+        won: false,
+      },
+    ],
+  },
+  {
+    title: "Constructors’ championship",
+    context: "Points from both cars",
+    entries: [
+      {
+        name: "Ferrari",
+        before: 156,
+        finish: "1st + 3rd",
+        points: 16,
+        won: true,
+      },
+      {
+        name: "McLaren Mercedes",
+        before: 145,
+        finish: "5th + 7th",
+        points: 6,
+        won: false,
+      },
+    ],
+  },
+];
+---
+
+<figure class="brazil-figure spread" aria-labelledby="brazil-figure-title">
+  <figcaption>
+    <p class="eyebrow">Interlagos · 2 November 2008</p>
+    <h3 id="brazil-figure-title">What was fifth place worth?</h3>
+    <p>
+      With Massa first, Hamilton needed four points to finish ahead. Ferrari
+      added points from both cars to its lead over McLaren.
+    </p>
+  </figcaption>
+  <div class="brazil-panels">
+    {competitions.map(({ title, context, entries }) => (
+      <section class="brazil-panel" aria-label={title}>
+        <h4>{title}</h4>
+        <p>{context}</p>
+        {entries.map(({ name, before, finish, points, won }) => (
+          <div class:list={["points-entry", { champion: won }]}>
+            <p class="points-name">
+              <strong>{name}</strong>
+              {won && <span>Champion</span>}
+            </p>
+            <dl class="points-equation">
+              <div>
+                <dt>Before Brazil</dt>
+                <dd>{before}</dd>
+              </div>
+              <div>
+                <dt>In Brazil ({finish})</dt>
+                <dd>+{points}</dd>
+              </div>
+              <div>
+                <dt>Final total</dt>
+                <dd>{before + points}</dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+  <p class="brazil-note">
+    In 2008, the first eight finishers scored 10, 8, 6, 5, 4, 3, 2 and 1 points.
+    Sixth place would have given Hamilton 97 points, level with Massa, who led
+    the tiebreak on race wins, six to five. Ferrari’s 16 came from Massa’s ten
+    and Räikkönen’s six. McLaren’s six came from Hamilton’s four and
+    Kovalainen’s two.
+  </p>
+  <Citations
+    items={[
+      refs.brazil2008,
+      refs.drivers2008,
+      refs.constructors2008,
+      refs.scoring2008,
+    ]}
+  />
+</figure>

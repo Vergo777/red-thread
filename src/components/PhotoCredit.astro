@@ -1,15 +1,26 @@
 ---
-import type { ArchivePhoto } from "../content/vault.ts";
+import type { ArchivePhoto } from "../content/photos.ts";
 
 interface Props {
   photo: ArchivePhoto;
 }
 
 const { photo } = Astro.props;
+const source =
+  "https://commons.wikimedia.org/wiki/File:" +
+  encodeURIComponent(photo.sourceFile);
+const license = `https://creativecommons.org/licenses/by-sa/${photo.licenseVersion}/`;
 ---
 
 <span class="photo-credit">
-  <a href={photo.url}>View photograph · {photo.title}</a>
-  <span> · {photo.author} · </span>
-  <a href={photo.licenseUrl}>{photo.license}</a>
+  <a href={source}>
+    {photo.author} · {photo.title}
+  </a>
+  <span aria-hidden="true"> · </span>
+  {photo.licenseVersion ? (
+    <a href={license}>CC BY-SA {photo.licenseVersion}</a>
+  ) : (
+    <a href={source + "#Licensing"}>Public domain (photographer dedication)</a>
+  )}
+  <span> · WebP conversion{photo.position && ", cropped in display"}</span>
 </span>

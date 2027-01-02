@@ -1,10 +1,9 @@
 ---
-import { archivePhotos, vaultSources } from "../content/vault.ts";
+import { vaultSources as refs } from "../content/vault.ts";
 import { sharedDate } from "../data/index.ts";
-import PhotoCredit from "./PhotoCredit.astro";
+import Citations from "./Citations.astro";
 
 const { dateLocal, match, race } = sharedDate;
-const [first, second] = race.classifications;
 const displayDate = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "long",
   timeZone: "UTC",
@@ -25,10 +24,9 @@ if (!leagueReview || !raceClassification)
   tabindex="-1"
   aria-labelledby="shared-date-title"
 >
-  <header class="spread same-day-head">
+  <header class="reading-width same-day-head">
     <p class="eyebrow">
-      <time datetime={dateLocal}>{displayDate}</time>{" "}
-      <span aria-hidden="true">/</span> A shared date
+      <time datetime={dateLocal}>{displayDate}</time>
     </p>
     <h2 id="shared-date-title">Before Barcelona</h2>
     <p>
@@ -36,11 +34,38 @@ if (!leagueReview || !raceClassification)
       podium.
     </p>
   </header>
-  <div class="spread date-pair">
-    <article class="date-event">
-      <p class="eyebrow">Premier League · {match.venue}</p>
-      <h3>United take the title</h3>
-      <figure class="result">
+  <slot />
+  <figure
+    class="spread date-reconstruction"
+    aria-labelledby="date-figure-title"
+  >
+    <figcaption>
+      <h3 id="date-figure-title">What was won that Sunday?</h3>
+      <p>
+        Each sequence follows its own event clock. The two venues shared a local
+        calendar date.
+      </p>
+    </figcaption>
+    <div class="date-pair">
+      <div class="date-event">
+        <p class="eyebrow">Premier League · {match.venue}</p>
+        <h4>A league title</h4>
+        <ul class="event-sequence">
+          <li>
+            <b>First half</b>
+            <span>Ferdinand puts Spurs ahead. Beckham levels.</span>
+          </li>
+          <li>
+            <b>After the break</b>
+            <span>Cole’s goal puts United in front.</span>
+          </li>
+          <li>
+            <b>Full time</b>
+            <span>
+              The win takes United to 79 league points. Arsenal finish on 78.
+            </span>
+          </li>
+        </ul>
         <dl class="result-lines">
           <div>
             <dt>Manchester United</dt>
@@ -51,28 +76,33 @@ if (!leagueReview || !raceClassification)
             <dd>{match.awayGoals}</dd>
           </div>
         </dl>
-        <figcaption>
-          Premier League · Full time
-          <PhotoCredit photo={archivePhotos.title} />
-        </figcaption>
-      </figure>
-      <p class="event-copy">
-        Tottenham took the lead. David Beckham equalised before half-time and
-        Andy Cole, on as a substitute, scored the winner. United finished one
-        point ahead of Arsenal. Ten days later, they completed the Treble
-        against Bayern Munich in Barcelona.
-      </p>
-      <a class="text-link" href={leagueReview.url}>
-        Premier League season review
-      </a>
-      <a class="text-link" href={vaultSources.barcelona.url}>
-        United’s account of the final
-      </a>
-    </article>
-    <article class="date-event">
-      <p class="eyebrow">Formula 1 · Monte Carlo</p>
-      <h3>A Ferrari one-two</h3>
-      <figure class="result">
+        <Citations
+          items={[
+            { label: "Premier League season review", url: leagueReview.url },
+            refs.oldTraffordReport,
+          ]}
+        />
+      </div>
+      <div class="date-event">
+        <p class="eyebrow">Formula 1 · Monte Carlo</p>
+        <h4>A Grand Prix win</h4>
+        <ul class="event-sequence">
+          <li>
+            <b>Start</b>
+            <span>Schumacher gets ahead of Häkkinen into Sainte Dévote.</span>
+          </li>
+          <li>
+            <b>First stint</b>
+            <span>Häkkinen runs wide at Mirabeau. Irvine takes second.</span>
+          </li>
+          <li>
+            <b>Finish</b>
+            <span>
+              Ferrari score 16 points toward the constructors’ title, clinched
+              in October.
+            </span>
+          </li>
+        </ul>
         <ol class="result-lines">
           {race.classifications.map(({ rank, driver }) => (
             <li>
@@ -81,19 +111,19 @@ if (!leagueReview || !raceClassification)
             </li>
           ))}
         </ol>
-        <figcaption>Monaco Grand Prix · Finish</figcaption>
-      </figure>
-      <p class="event-copy">
-        {first.driver.label} won the race, with {second.driver.label} second.
-        Ferrari clinched the constructors’ title later in the season. United’s
-        title-clinching match and the Monaco race shared a local calendar date.
-      </p>
-      <a class="text-link" href={raceClassification.url}>
-        Formula 1 race classification
-      </a>
-      <a class="text-link" href={`#evidence-${race.season}`}>
-        Compare the {race.season} titles <span aria-hidden="true">↓</span>
-      </a>
-    </article>
-  </div>
+        <Citations
+          items={[
+            {
+              label: "Formula 1 race classification",
+              url: raceClassification.url,
+            },
+            refs.monacoPress,
+          ]}
+        />
+      </div>
+    </div>
+    <a class="text-link" href={`#evidence-${race.season}`}>
+      Compare the {race.season} titles <span aria-hidden="true">↓</span>
+    </a>
+  </figure>
 </section>
